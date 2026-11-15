@@ -1,19 +1,18 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="mx-auto max-w-(--breakpoint-2xl) p-4 md:p-6"
-        x-data="{
-            showPaymentModal: false,
-            showVoidInvoiceModal: false,
-            showVoidPaymentModal: false,
-            voidPaymentUrl: '',
-            voidPaymentNumber: '',
-            openVoidPaymentModal(url, number) {
-                this.voidPaymentUrl = url;
-                this.voidPaymentNumber = number;
-                this.showVoidPaymentModal = true;
-            }
-        }">
+    <div class="mx-auto max-w-(--breakpoint-2xl) p-4 md:p-6" x-data="{
+        showPaymentModal: false,
+        showVoidInvoiceModal: false,
+        showVoidPaymentModal: false,
+        voidPaymentUrl: '',
+        voidPaymentNumber: '',
+        openVoidPaymentModal(url, number) {
+            this.voidPaymentUrl = url;
+            this.voidPaymentNumber = number;
+            this.showVoidPaymentModal = true;
+        }
+    }">
         <!-- Breadcrumb & Top Bar -->
         <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div>
@@ -26,7 +25,8 @@
                     <h2 class="text-xl md:text-2xl font-bold text-gray-800 dark:text-white/90">
                         Bill Tagihan #{{ $invoice->invoice_number }}
                     </h2>
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold {{ $invoice->status->badgeClass() }}">
+                    <span
+                        class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold {{ $invoice->status->badgeClass() }}">
                         {{ $invoice->status->label() }}
                     </span>
                 </div>
@@ -47,11 +47,11 @@
                     </a>
                 @endif
 
-                <a href="{{ route('invoices.print', $invoice) }}" target="_blank"
+                {{-- <a href="{{ route('invoices.print', $invoice) }}" target="_blank"
                     class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700 transition">
                     <x-svg.page class="w-4 h-4 text-gray-500" />
                     Cetak Bill (Thermal)
-                </a>
+                </a> --}}
 
                 @if ($invoice->status->value !== 'void')
                     @if ($invoice->outstanding_balance > 0)
@@ -82,28 +82,32 @@
 
         <!-- Flash Messages -->
         @if (session('success'))
-            <div class="mb-6 p-4 rounded-xl border border-success-200 bg-success-50 text-success-800 dark:bg-success-500/10 dark:border-success-500/20 dark:text-success-400 flex items-center gap-3">
+            <div
+                class="mb-6 p-4 rounded-xl border border-success-200 bg-success-50 text-success-800 dark:bg-success-500/10 dark:border-success-500/20 dark:text-success-400 flex items-center gap-3">
                 <x-svg.check-circle class="w-5 h-5 text-success-600 shrink-0" />
                 <span class="text-sm font-medium">{{ session('success') }}</span>
             </div>
         @endif
 
         @if (session('error'))
-            <div class="mb-6 p-4 rounded-xl border border-red-200 bg-red-50 text-red-800 dark:bg-red-500/10 dark:border-red-500/20 dark:text-red-400 flex items-center gap-3">
+            <div
+                class="mb-6 p-4 rounded-xl border border-red-200 bg-red-50 text-red-800 dark:bg-red-500/10 dark:border-red-500/20 dark:text-red-400 flex items-center gap-3">
                 <x-svg.alert class="w-5 h-5 text-red-600 shrink-0" />
                 <span class="text-sm font-medium">{{ session('error') }}</span>
             </div>
         @endif
 
         @if (session('info'))
-            <div class="mb-6 p-4 rounded-xl border border-blue-200 bg-blue-50 text-blue-800 dark:bg-blue-500/10 dark:border-blue-500/20 dark:text-blue-400 flex items-center gap-3">
+            <div
+                class="mb-6 p-4 rounded-xl border border-blue-200 bg-blue-50 text-blue-800 dark:bg-blue-500/10 dark:border-blue-500/20 dark:text-blue-400 flex items-center gap-3">
                 <x-svg.info-circle class="w-5 h-5 text-blue-600 shrink-0" />
                 <span class="text-sm font-medium">{{ session('info') }}</span>
             </div>
         @endif
 
         @if ($errors->any())
-            <div class="mb-6 p-4 rounded-xl border border-red-200 bg-red-50 text-red-800 dark:bg-red-500/10 dark:border-red-500/20 dark:text-red-400">
+            <div
+                class="mb-6 p-4 rounded-xl border border-red-200 bg-red-50 text-red-800 dark:bg-red-500/10 dark:border-red-500/20 dark:text-red-400">
                 <div class="flex items-center gap-2 mb-1">
                     <x-svg.alert class="w-5 h-5 text-red-600 shrink-0" />
                     <span class="text-sm font-bold">Terjadi Kesalahan:</span>
@@ -117,13 +121,15 @@
         @endif
 
         @if ($invoice->status->value === 'void')
-            <div class="mb-6 p-4 rounded-xl border border-red-300 bg-red-50 text-red-900 dark:bg-red-950/30 dark:border-red-700/50 dark:text-red-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div
+                class="mb-6 p-4 rounded-xl border border-red-300 bg-red-50 text-red-900 dark:bg-red-950/30 dark:border-red-700/50 dark:text-red-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex items-start gap-3">
                     <x-svg.alert class="w-5 h-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
                     <div>
                         <span class="text-sm font-bold">Bill Dibatalkan (Void)</span>
                         <p class="text-xs text-red-800 dark:text-red-300 mt-1 leading-relaxed">
-                            Bill ini telah dibatalkan pada <strong>{{ $invoice->voided_at?->format('d M Y, H:i') }} WIB</strong> oleh <strong>{{ $invoice->voider?->name ?? 'Sistem' }}</strong>.
+                            Bill ini telah dibatalkan pada <strong>{{ $invoice->voided_at?->format('d M Y, H:i') }}
+                                WIB</strong> oleh <strong>{{ $invoice->voider?->name ?? 'Sistem' }}</strong>.
                             <br>Alasan: <em>"{{ $invoice->void_reason }}"</em>
                         </p>
                     </div>
@@ -147,7 +153,8 @@
             <div class="lg:col-span-8 space-y-6">
 
                 <!-- Card 1: Rincian Item Faktur -->
-                <div class="rounded-2xl border border-gray-200 bg-white p-5 md:p-6 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
+                <div
+                    class="rounded-2xl border border-gray-200 bg-white p-5 md:p-6 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
                     <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3 mb-4">
                         <h3 class="text-base font-semibold text-gray-800 dark:text-white flex items-center gap-2">
                             <x-svg.page class="w-5 h-5 text-gray-400" />
@@ -187,7 +194,8 @@
                                             {{ $item->quantity }}
                                         </td>
                                         <td class="py-3 px-3 text-end text-gray-700 dark:text-gray-300">
-                                            Rp {{ number_format($item->unit_price_snapshot ?? $item->unit_price, 0, ',', '.') }}
+                                            Rp
+                                            {{ number_format($item->unit_price_snapshot ?? $item->unit_price, 0, ',', '.') }}
                                         </td>
                                         <td class="py-3 px-3 text-end text-gray-500 dark:text-gray-400">
                                             @if ($item->discount_amount > 0)
@@ -208,28 +216,33 @@
                                     </tr>
                                 @endforelse
                             </tbody>
-                            <tfoot class="border-t-2 border-gray-200 dark:border-gray-700 bg-gray-50/50 dark:bg-white/[0.02]">
+                            <tfoot
+                                class="border-t-2 border-gray-200 dark:border-gray-700 bg-gray-50/50 dark:bg-white/[0.02]">
                                 <tr>
-                                    <td colspan="4" class="py-2.5 px-3 text-end font-semibold text-gray-600 dark:text-gray-400">
+                                    <td colspan="4"
+                                        class="py-2.5 px-3 text-end font-semibold text-gray-600 dark:text-gray-400">
                                         Subtotal
                                     </td>
                                     <td class="py-2.5 px-3 text-end font-bold text-gray-900 dark:text-white">
                                         Rp {{ number_format($invoice->subtotal, 0, ',', '.') }}
                                     </td>
                                 </tr>
-                                @if (($invoice->discount_total ?? $invoice->discount_amount ?? 0) > 0)
+                                @if (($invoice->discount_total ?? ($invoice->discount_amount ?? 0)) > 0)
                                     <tr>
-                                        <td colspan="4" class="py-2 px-3 text-end font-semibold text-gray-600 dark:text-gray-400">
+                                        <td colspan="4"
+                                            class="py-2 px-3 text-end font-semibold text-gray-600 dark:text-gray-400">
                                             Total Diskon
                                         </td>
                                         <td class="py-2 px-3 text-end font-bold text-emerald-600 dark:text-emerald-400">
-                                            - Rp {{ number_format($invoice->discount_total ?? $invoice->discount_amount, 0, ',', '.') }}
+                                            - Rp
+                                            {{ number_format($invoice->discount_total ?? $invoice->discount_amount, 0, ',', '.') }}
                                         </td>
                                     </tr>
                                 @endif
                                 @if (($invoice->tax_total ?? 0) > 0)
                                     <tr>
-                                        <td colspan="4" class="py-2 px-3 text-end font-semibold text-gray-600 dark:text-gray-400">
+                                        <td colspan="4"
+                                            class="py-2 px-3 text-end font-semibold text-gray-600 dark:text-gray-400">
                                             Pajak
                                         </td>
                                         <td class="py-2 px-3 text-end font-bold text-gray-900 dark:text-white">
@@ -238,7 +251,8 @@
                                     </tr>
                                 @endif
                                 <tr>
-                                    <td colspan="4" class="py-3 px-3 text-end text-base font-bold text-gray-900 dark:text-white">
+                                    <td colspan="4"
+                                        class="py-3 px-3 text-end text-base font-bold text-gray-900 dark:text-white">
                                         Grand Total Tagihan
                                     </td>
                                     <td class="py-3 px-3 text-end text-base font-bold text-brand-600 dark:text-brand-400">
@@ -251,7 +265,8 @@
                 </div>
 
                 <!-- Card 2: Riwayat Transaksi Pembayaran -->
-                <div class="rounded-2xl border border-gray-200 bg-white p-5 md:p-6 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
+                <div
+                    class="rounded-2xl border border-gray-200 bg-white p-5 md:p-6 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
                     <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3 mb-4">
                         <h3 class="text-base font-semibold text-gray-800 dark:text-white flex items-center gap-2">
                             <x-svg.check-circle class="w-5 h-5 text-emerald-600" />
@@ -282,7 +297,8 @@
                             <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
                                 @forelse ($invoice->payments as $payment)
                                     <tr class="hover:bg-gray-50/50 dark:hover:bg-white/[0.01]">
-                                        <td class="py-3 px-3 whitespace-nowrap font-semibold text-gray-900 dark:text-white">
+                                        <td
+                                            class="py-3 px-3 whitespace-nowrap font-semibold text-gray-900 dark:text-white">
                                             {{ $payment->payment_number }}
                                         </td>
                                         <td class="py-3 px-3 whitespace-nowrap">
@@ -300,21 +316,23 @@
                                             {{ $payment->receiver?->name ?? 'Frontdesk' }}
                                         </td>
                                         <td class="py-3 px-3 text-center whitespace-nowrap">
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold {{ $payment->status->badgeClass() }}">
+                                            <span
+                                                class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold {{ $payment->status->badgeClass() }}">
                                                 {{ $payment->status->label() }}
                                             </span>
                                         </td>
-                                        <td class="py-3 px-3 text-end whitespace-nowrap font-bold {{ $payment->status->value === 'completed' ? 'text-emerald-600 dark:text-emerald-400' : 'text-gray-400 line-through' }}">
+                                        <td
+                                            class="py-3 px-3 text-end whitespace-nowrap font-bold {{ $payment->status->value === 'completed' ? 'text-emerald-600 dark:text-emerald-400' : 'text-gray-400 line-through' }}">
                                             Rp {{ number_format($payment->amount, 0, ',', '.') }}
                                         </td>
                                         <td class="py-3 px-3 text-end whitespace-nowrap">
                                             <div class="flex items-center justify-end gap-1.5">
-                                                <a href="{{ route('payments.receipt', $payment) }}" target="_blank"
+                                                {{-- <a href="{{ route('payments.receipt', $payment) }}" target="_blank"
                                                     class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-lg text-gray-700 bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 transition"
                                                     title="Cetak Struk Pembayaran Kasir (Thermal)">
                                                     <x-svg.page class="w-3.5 h-3.5" />
                                                     Struk Bayar
-                                                </a>
+                                                </a> --}}
 
                                                 @if ($payment->status->value === 'completed' && $invoice->status->value !== 'void')
                                                     <button type="button"
@@ -330,8 +348,10 @@
                                     @if ($payment->status->value === 'void' && $payment->void_reason)
                                         <tr class="bg-red-50/50 dark:bg-red-950/20">
                                             <td colspan="7" class="py-1.5 px-3 text-xs text-red-600 dark:text-red-400">
-                                                <span class="font-semibold">Alasan Void:</span> {{ $payment->void_reason }}
-                                                (Dibatalkan oleh: {{ $payment->voider?->name ?? 'Sistem' }}, {{ $payment->voided_at?->format('d M Y, H:i') }})
+                                                <span class="font-semibold">Alasan Void:</span>
+                                                {{ $payment->void_reason }}
+                                                (Dibatalkan oleh: {{ $payment->voider?->name ?? 'Sistem' }},
+                                                {{ $payment->voided_at?->format('d M Y, H:i') }})
                                             </td>
                                         </tr>
                                     @endif
@@ -353,15 +373,18 @@
             <div class="lg:col-span-4 space-y-6">
 
                 <!-- Ringkasan Status & Saldo Pelunasan -->
-                <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
-                    <h3 class="text-sm font-semibold text-gray-800 dark:text-white border-b border-gray-100 dark:border-gray-800 pb-3 mb-4">
+                <div
+                    class="rounded-2xl border border-gray-200 bg-white p-5 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
+                    <h3
+                        class="text-sm font-semibold text-gray-800 dark:text-white border-b border-gray-100 dark:border-gray-800 pb-3 mb-4">
                         Status &amp; Saldo Tagihan
                     </h3>
 
                     <div class="space-y-3 text-xs sm:text-sm">
                         <div class="flex justify-between items-center">
                             <span class="text-gray-500 dark:text-gray-400">Status Faktur:</span>
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $invoice->status->badgeClass() }}">
+                            <span
+                                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $invoice->status->badgeClass() }}">
                                 {{ $invoice->status->label() }}
                             </span>
                         </div>
@@ -382,13 +405,15 @@
 
                         <div class="border-t border-gray-100 dark:border-gray-800 pt-3 flex justify-between items-center">
                             <span class="font-bold text-gray-900 dark:text-white">Sisa Tagihan (Outstanding):</span>
-                            <span class="text-base font-extrabold {{ $invoice->outstanding_balance > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400' }}">
+                            <span
+                                class="text-base font-extrabold {{ $invoice->outstanding_balance > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400' }}">
                                 Rp {{ number_format($invoice->outstanding_balance, 0, ',', '.') }}
                             </span>
                         </div>
 
                         @if ($invoice->outstanding_balance == 0 && $invoice->grand_total > 0 && $invoice->status->value !== 'void')
-                            <div class="mt-2 p-3 rounded-xl bg-emerald-50 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-400 text-xs font-medium flex items-center gap-2">
+                            <div
+                                class="mt-2 p-3 rounded-xl bg-emerald-50 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-400 text-xs font-medium flex items-center gap-2">
                                 <x-svg.check-circle class="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                                 <span>Tagihan ini sudah <strong>LUNAS</strong> sepenuhnya.</span>
                             </div>
@@ -397,8 +422,10 @@
                 </div>
 
                 <!-- Informasi Tamu & Pemesan -->
-                <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
-                    <h3 class="text-sm font-semibold text-gray-800 dark:text-white border-b border-gray-100 dark:border-gray-800 pb-3 mb-3 flex items-center gap-2">
+                <div
+                    class="rounded-2xl border border-gray-200 bg-white p-5 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
+                    <h3
+                        class="text-sm font-semibold text-gray-800 dark:text-white border-b border-gray-100 dark:border-gray-800 pb-3 mb-3 flex items-center gap-2">
                         <x-svg.user class="w-4 h-4 text-gray-400" />
                         Data Tamu Pemesan
                     </h3>
@@ -437,8 +464,10 @@
 
                 <!-- Informasi Reservasi Terkait -->
                 @if ($invoice->reservation)
-                    <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
-                        <h3 class="text-sm font-semibold text-gray-800 dark:text-white border-b border-gray-100 dark:border-gray-800 pb-3 mb-3 flex items-center gap-2">
+                    <div
+                        class="rounded-2xl border border-gray-200 bg-white p-5 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
+                        <h3
+                            class="text-sm font-semibold text-gray-800 dark:text-white border-b border-gray-100 dark:border-gray-800 pb-3 mb-3 flex items-center gap-2">
                             <x-svg.calendar class="w-4 h-4 text-gray-400" />
                             Detail Booking Reservasi
                         </h3>
@@ -446,7 +475,8 @@
                         <div class="space-y-2 text-xs">
                             <div class="flex justify-between">
                                 <span class="text-gray-400">No. Reservasi:</span>
-                                <a href="{{ route('reservations.show', $invoice->reservation) }}" class="font-bold text-brand-600 dark:text-brand-400 hover:underline">
+                                <a href="{{ route('reservations.show', $invoice->reservation) }}"
+                                    class="font-bold text-brand-600 dark:text-brand-400 hover:underline">
                                     {{ $invoice->reservation->reservation_number }}
                                 </a>
                             </div>
@@ -479,10 +509,12 @@
                 @endif
 
                 <!-- Metadata Audit & Pembuat -->
-                <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03] text-xs space-y-2 text-gray-500 dark:text-gray-400">
+                <div
+                    class="rounded-2xl border border-gray-200 bg-white p-5 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03] text-xs space-y-2 text-gray-500 dark:text-gray-400">
                     <div>
                         <span class="block text-gray-400">Diterbitkan oleh:</span>
-                        <span class="font-medium text-gray-800 dark:text-gray-200">{{ $invoice->creator?->name ?? 'Frontdesk' }}</span>
+                        <span
+                            class="font-medium text-gray-800 dark:text-gray-200">{{ $invoice->creator?->name ?? 'Frontdesk' }}</span>
                     </div>
                     <div>
                         <span class="block text-gray-400">Tanggal Faktur:</span>
@@ -500,35 +532,36 @@
         </div>
 
         <!-- MODAL CATAT PEMBAYARAN -->
-        <div x-show="showPaymentModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-xs"
-            @click.self="showPaymentModal = false"
-            x-transition:enter="transition ease-out duration-200"
-            x-transition:enter-start="opacity-0"
-            x-transition:enter-end="opacity-100"
-            x-transition:leave="transition ease-in duration-150"
-            x-transition:leave-start="opacity-100"
-            x-transition:leave-end="opacity-0"
-            style="display: none;">
-            <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl dark:bg-gray-900 border border-gray-200 dark:border-gray-800">
+        <div x-show="showPaymentModal"
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-xs"
+            @click.self="showPaymentModal = false" x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+            x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0" style="display: none;">
+            <div
+                class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl dark:bg-gray-900 border border-gray-200 dark:border-gray-800">
                 <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4 dark:border-gray-800">
                     <h3 class="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
                         <x-svg.plus class="w-5 h-5 text-emerald-600" />
                         Catat Pembayaran Baru
                     </h3>
-                    <button type="button" @click="showPaymentModal = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+                    <button type="button" @click="showPaymentModal = false"
+                        class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
                         <x-svg.x class="w-5 h-5" />
                     </button>
                 </div>
 
-                <form action="{{ route('invoices.payments.store', $invoice) }}" method="POST"
-                    x-data="{ amount: '{{ old('amount', $invoice->outstanding_balance) }}' }">
+                <form action="{{ route('invoices.payments.store', $invoice) }}" method="POST" x-data="{ amount: '{{ old('amount', $invoice->outstanding_balance) }}' }">
                     @csrf
                     <div class="space-y-4 text-sm">
                         <!-- Sisa Tagihan Info Box -->
-                        <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 flex justify-between items-center text-xs">
+                        <div
+                            class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 flex justify-between items-center text-xs">
                             <div>
-                                <span class="block text-amber-800 dark:text-amber-300 font-medium">Sisa Tagihan Faktur:</span>
-                                <span class="text-[11px] text-amber-600 dark:text-amber-400">Total yang belum terlunasi</span>
+                                <span class="block text-amber-800 dark:text-amber-300 font-medium">Sisa Tagihan
+                                    Faktur:</span>
+                                <span class="text-[11px] text-amber-600 dark:text-amber-400">Total yang belum
+                                    terlunasi</span>
                             </div>
                             <span class="text-base font-bold text-amber-700 dark:text-amber-400">
                                 Rp {{ number_format($invoice->outstanding_balance, 0, ',', '.') }}
@@ -537,7 +570,8 @@
 
                         <!-- Metode Pembayaran -->
                         <div>
-                            <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
+                            <label
+                                class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
                                 Metode Pembayaran <span class="text-red-500">*</span>
                             </label>
                             <x-ui.select name="payment_method_id" :defaultValue="old('payment_method_id', (string) ($paymentMethods->first()?->id ?? ''))">
@@ -557,22 +591,23 @@
                         <!-- Nominal Pembayaran -->
                         <div>
                             <div class="flex items-center justify-between mb-1.5">
-                                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+                                <label
+                                    class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
                                     Nominal Pembayaran <span class="text-red-500">*</span>
                                 </label>
-                                <button type="button"
-                                    @click="amount = '{{ $invoice->outstanding_balance }}'"
+                                <button type="button" @click="amount = '{{ $invoice->outstanding_balance }}'"
                                     class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 transition hover:underline">
                                     Bayar Penuh (Pelunasan)
                                 </button>
                             </div>
-                            <div class="flex rounded-xl border border-gray-300 bg-white shadow-theme-xs transition focus-within:border-brand-500 focus-within:ring-3 focus-within:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-800">
-                                <span class="inline-flex items-center px-4 rounded-s-xl bg-gray-50 border-r border-gray-200 text-xs sm:text-sm font-bold text-gray-600 dark:bg-gray-900/50 dark:border-gray-700 dark:text-gray-400 select-none">
+                            <div
+                                class="flex rounded-xl border border-gray-300 bg-white shadow-theme-xs transition focus-within:border-brand-500 focus-within:ring-3 focus-within:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-800">
+                                <span
+                                    class="inline-flex items-center px-4 rounded-s-xl bg-gray-50 border-r border-gray-200 text-xs sm:text-sm font-bold text-gray-600 dark:bg-gray-900/50 dark:border-gray-700 dark:text-gray-400 select-none">
                                     Rp
                                 </span>
-                                <input type="number" name="amount" x-model="amount"
-                                    min="1" max="{{ $invoice->outstanding_balance }}" required
-                                    placeholder="0"
+                                <input type="number" name="amount" x-model="amount" min="1"
+                                    max="{{ $invoice->outstanding_balance }}" required placeholder="0"
                                     class="h-11 w-full rounded-e-xl border-none bg-transparent px-3.5 text-sm sm:text-base font-bold text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-0 dark:text-white [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
                             </div>
                             <p class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
@@ -582,7 +617,8 @@
 
                         <!-- Tanggal & Jam Pembayaran -->
                         <div>
-                            <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
+                            <label
+                                class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
                                 Tanggal &amp; Waktu Pembayaran <span class="text-red-500">*</span>
                             </label>
                             <input type="datetime-local" name="paid_at"
@@ -592,7 +628,8 @@
 
                         <!-- Nomor Referensi / Transaksi -->
                         <div>
-                            <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
+                            <label
+                                class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
                                 Nomor Referensi / Bukti Transfer (Opsional)
                             </label>
                             <input type="text" name="reference_number" value="{{ old('reference_number') }}"
@@ -602,15 +639,18 @@
 
                         <!-- Catatan -->
                         <div>
-                            <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
+                            <label
+                                class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
                                 Catatan Pembayaran (Opsional)
                             </label>
-                            <textarea name="notes" rows="2" placeholder="Catatan tambahan pembayaran (misal DP 50%, pelunasan saat checkout)..."
+                            <textarea name="notes" rows="2"
+                                placeholder="Catatan tambahan pembayaran (misal DP 50%, pelunasan saat checkout)..."
                                 class="w-full rounded-xl border border-gray-300 bg-white p-3 text-sm text-gray-800 shadow-theme-xs outline-hidden transition focus:border-brand-500 focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-800 dark:text-white">{{ old('notes') }}</textarea>
                         </div>
                     </div>
 
-                    <div class="mt-6 flex items-center justify-end gap-3 border-t border-gray-100 pt-4 dark:border-gray-800">
+                    <div
+                        class="mt-6 flex items-center justify-end gap-3 border-t border-gray-100 pt-4 dark:border-gray-800">
                         <button type="button" @click="showPaymentModal = false"
                             class="px-4 py-2.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700 transition">
                             Batal
@@ -625,14 +665,11 @@
         </div>
 
         <!-- MODAL VOID FAKTUR -->
-        <div x-show="showVoidInvoiceModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-xs"
-            x-transition:enter="transition ease-out duration-200"
-            x-transition:enter-start="opacity-0"
-            x-transition:enter-end="opacity-100"
-            x-transition:leave="transition ease-in duration-150"
-            x-transition:leave-start="opacity-100"
-            x-transition:leave-end="opacity-0"
-            style="display: none;">
+        <div x-show="showVoidInvoiceModal"
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-xs"
+            x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" style="display: none;">
             <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl dark:bg-gray-900 border border-gray-200 dark:border-gray-800"
                 @click.away="showVoidInvoiceModal = false">
                 <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4 dark:border-gray-800">
@@ -640,7 +677,8 @@
                         <x-svg.alert class="w-5 h-5" />
                         Batalkan Faktur (Void)
                     </h3>
-                    <button type="button" @click="showVoidInvoiceModal = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+                    <button type="button" @click="showVoidInvoiceModal = false"
+                        class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
                         <x-svg.x class="w-5 h-5" />
                     </button>
                 </div>
@@ -648,18 +686,21 @@
                 <form action="{{ route('invoices.void', $invoice) }}" method="POST">
                     @csrf
                     <p class="text-xs text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
-                        Perhatian: Membatalkan faktur akan mengubah status menjadi <strong>VOID</strong> dan membatalkan seluruh transaksi pembayaran terkait. Tindakan ini tidak dapat diurungkan.
+                        Perhatian: Membatalkan faktur akan mengubah status menjadi <strong>VOID</strong> dan membatalkan
+                        seluruh transaksi pembayaran terkait. Tindakan ini tidak dapat diurungkan.
                     </p>
 
                     <div>
-                        <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
+                        <label
+                            class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
                             Alasan Pembatalan Faktur <span class="text-red-500">*</span>
                         </label>
                         <textarea name="void_reason" rows="3" required placeholder="Tuliskan alasan pembatalan faktur secara jelas..."
                             class="w-full rounded-xl border border-gray-300 bg-white p-3 text-sm text-gray-800 shadow-theme-xs outline-hidden transition focus:border-red-500 focus:ring-3 focus:ring-red-500/10 dark:border-gray-700 dark:bg-gray-800 dark:text-white"></textarea>
                     </div>
 
-                    <div class="mt-6 flex items-center justify-end gap-3 border-t border-gray-100 pt-4 dark:border-gray-800">
+                    <div
+                        class="mt-6 flex items-center justify-end gap-3 border-t border-gray-100 pt-4 dark:border-gray-800">
                         <button type="button" @click="showVoidInvoiceModal = false"
                             class="px-4 py-2.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700 transition">
                             Tutup
@@ -674,14 +715,11 @@
         </div>
 
         <!-- MODAL VOID PEMBAYARAN -->
-        <div x-show="showVoidPaymentModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-xs"
-            x-transition:enter="transition ease-out duration-200"
-            x-transition:enter-start="opacity-0"
-            x-transition:enter-end="opacity-100"
-            x-transition:leave="transition ease-in duration-150"
-            x-transition:leave-start="opacity-100"
-            x-transition:leave-end="opacity-0"
-            style="display: none;">
+        <div x-show="showVoidPaymentModal"
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-xs"
+            x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" style="display: none;">
             <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl dark:bg-gray-900 border border-gray-200 dark:border-gray-800"
                 @click.away="showVoidPaymentModal = false">
                 <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4 dark:border-gray-800">
@@ -689,7 +727,8 @@
                         <x-svg.alert class="w-5 h-5" />
                         Batalkan Transaksi Pembayaran
                     </h3>
-                    <button type="button" @click="showVoidPaymentModal = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+                    <button type="button" @click="showVoidPaymentModal = false"
+                        class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
                         <x-svg.x class="w-5 h-5" />
                     </button>
                 </div>
@@ -697,18 +736,23 @@
                 <form :action="voidPaymentUrl" method="POST">
                     @csrf
                     <p class="text-xs text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
-                        Anda akan membatalkan pembayaran dengan nomor transaksi <strong x-text="voidPaymentNumber"></strong>. Nominal pembayaran akan dikembalikan menjadi sisa piutang faktur.
+                        Anda akan membatalkan pembayaran dengan nomor transaksi <strong
+                            x-text="voidPaymentNumber"></strong>. Nominal pembayaran akan dikembalikan menjadi sisa piutang
+                        faktur.
                     </p>
 
                     <div>
-                        <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
+                        <label
+                            class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
                             Alasan Pembatalan Pembayaran <span class="text-red-500">*</span>
                         </label>
-                        <textarea name="void_reason" rows="3" required placeholder="Tuliskan alasan pembatalan pembayaran (salah nominal, salah rekening, dll)..."
+                        <textarea name="void_reason" rows="3" required
+                            placeholder="Tuliskan alasan pembatalan pembayaran (salah nominal, salah rekening, dll)..."
                             class="w-full rounded-xl border border-gray-300 bg-white p-3 text-sm text-gray-800 shadow-theme-xs outline-hidden transition focus:border-red-500 focus:ring-3 focus:ring-red-500/10 dark:border-gray-700 dark:bg-gray-800 dark:text-white"></textarea>
                     </div>
 
-                    <div class="mt-6 flex items-center justify-end gap-3 border-t border-gray-100 pt-4 dark:border-gray-800">
+                    <div
+                        class="mt-6 flex items-center justify-end gap-3 border-t border-gray-100 pt-4 dark:border-gray-800">
                         <button type="button" @click="showVoidPaymentModal = false"
                             class="px-4 py-2.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700 transition">
                             Tutup

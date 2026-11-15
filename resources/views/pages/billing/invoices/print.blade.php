@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,10 +12,12 @@
             .no-print {
                 display: none !important;
             }
+
             @page {
                 size: 80mm auto;
                 margin: 0;
             }
+
             body {
                 background: #ffffff !important;
                 color: #000000 !important;
@@ -25,6 +28,7 @@
                 font-size: 11px !important;
                 line-height: 1.25 !important;
             }
+
             .thermal-container {
                 width: 100% !important;
                 max-width: 100% !important;
@@ -42,8 +46,8 @@
         }
     </style>
 </head>
-<body class="bg-gray-100 text-gray-900 antialiased p-3 sm:p-6"
-    x-data="{ paperWidth: '80mm' }">
+
+<body class="bg-gray-100 text-gray-900 antialiased p-3 sm:p-6" x-data="{ paperWidth: '80mm' }">
 
     <!-- Top Toolbar (No-Print) -->
     <div class="no-print max-w-[400px] mx-auto mb-4 bg-white p-3.5 rounded-2xl shadow-sm border border-gray-200 text-xs">
@@ -59,24 +63,26 @@
             <div class="flex items-center gap-1.5">
                 <span class="text-[11px] text-gray-500">Lebar:</span>
                 <button type="button" @click="paperWidth = '80mm'"
-                    :class="paperWidth === '80mm' ? 'bg-brand-500 text-white font-bold' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'"
+                    :class="paperWidth === '80mm' ? 'bg-brand-500 text-white font-bold' :
+                        'bg-gray-100 text-gray-700 hover:bg-gray-200'"
                     class="px-2.5 py-1 rounded text-[11px] transition">
                     80 mm
                 </button>
                 <button type="button" @click="paperWidth = '58mm'"
-                    :class="paperWidth === '58mm' ? 'bg-brand-500 text-white font-bold' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'"
+                    :class="paperWidth === '58mm' ? 'bg-brand-500 text-white font-bold' :
+                        'bg-gray-100 text-gray-700 hover:bg-gray-200'"
                     class="px-2.5 py-1 rounded text-[11px] transition">
                     58 mm
                 </button>
             </div>
             <!-- Tombol Cetak -->
-            <button onclick="window.print()"
+            {{-- <button onclick="window.print()"
                 class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg shadow-sm transition flex items-center gap-1.5">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H9v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
                 </svg>
                 Cetak Struk
-            </button>
+            </button> --}}
         </div>
     </div>
 
@@ -109,7 +115,7 @@
             </div>
             <div class="flex justify-between">
                 <span>Kasir/Petugas</span>
-                <span>: {{ $invoice->creator?->name ?? auth()->user()?->name ?? 'Kasir' }}</span>
+                <span>: {{ $invoice->creator?->name ?? (auth()->user()?->name ?? 'Kasir') }}</span>
             </div>
             @if ($invoice->reservation)
                 <div class="flex justify-between">
@@ -142,13 +148,16 @@
                     <span>Kamar</span>
                     <span class="font-bold text-end">
                         : @foreach ($res->rooms as $r)
-                            Kamar {{ $r->room?->room_number }}@if (!$loop->last), @endif
+                            Kamar {{ $r->room?->room_number }}@if (!$loop->last)
+                                ,
+                            @endif
                         @endforeach
                     </span>
                 </div>
                 <div class="flex justify-between">
                     <span>Inap</span>
-                    <span>: {{ $res->check_in_date->format('d/m') }} - {{ $res->check_out_date->format('d/m/Y') }} ({{ $res->total_nights }} mlm)</span>
+                    <span>: {{ $res->check_in_date->format('d/m') }} - {{ $res->check_out_date->format('d/m/Y') }}
+                        ({{ $res->total_nights }} mlm)</span>
                 </div>
             @endif
         </div>
@@ -177,9 +186,11 @@
                     @endif
                     <div class="flex justify-between items-center text-[10px] mt-0.5">
                         <span class="text-gray-800">
-                            {{ $item->quantity }} x Rp {{ number_format($item->unit_price_snapshot ?? $item->unit_price, 0, ',', '.') }}
+                            {{ $item->quantity }} x Rp
+                            {{ number_format($item->unit_price_snapshot ?? $item->unit_price, 0, ',', '.') }}
                             @if ($item->discount_amount > 0)
-                                <span class="italic text-[9.5px]">(Disc: -{{ number_format($item->discount_amount, 0, ',', '.') }})</span>
+                                <span class="italic text-[9.5px]">(Disc:
+                                    -{{ number_format($item->discount_amount, 0, ',', '.') }})</span>
                             @endif
                         </span>
                         <span class="font-bold">
@@ -200,10 +211,11 @@
                 <span>Subtotal</span>
                 <span>Rp {{ number_format($invoice->subtotal, 0, ',', '.') }}</span>
             </div>
-            @if (($invoice->discount_total ?? $invoice->discount_amount ?? 0) > 0)
+            @if (($invoice->discount_total ?? ($invoice->discount_amount ?? 0)) > 0)
                 <div class="flex justify-between">
                     <span>Total Diskon</span>
-                    <span>- Rp {{ number_format($invoice->discount_total ?? $invoice->discount_amount, 0, ',', '.') }}</span>
+                    <span>- Rp
+                        {{ number_format($invoice->discount_total ?? $invoice->discount_amount, 0, ',', '.') }}</span>
                 </div>
             @endif
             @if (($invoice->tax_total ?? 0) > 0)
@@ -276,4 +288,5 @@
     </div>
 
 </body>
+
 </html>

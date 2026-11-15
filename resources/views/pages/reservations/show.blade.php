@@ -267,8 +267,10 @@
                                 <button type="button"
                                     @click="showVehicleRentalModal = true; $nextTick(() => window.dispatchEvent(new CustomEvent('vehicle-modal-opened')))"
                                     class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30 rounded-xl shadow-theme-xs transition">
-                                    <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h8m-8 4h8m-8 4h8M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" />
+                                    <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M8 7h8m-8 4h8m-8 4h8M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" />
                                     </svg>
                                     Tambah Sewa Kendaraan
                                 </button>
@@ -284,14 +286,21 @@
 
                     <div class="space-y-6">
                         @php
-                            $chargeToRoomTrx = $reservation->serviceTransactions->where('billing_type', 'charge_to_room');
+                            $chargeToRoomTrx = $reservation->serviceTransactions->where(
+                                'billing_type',
+                                'charge_to_room',
+                            );
                             $paidDirectTrx = $reservation->serviceTransactions->where('billing_type', 'paid_direct');
 
-                            $vehicleRentalsTotal = $chargeToRoomRentals->where('status', '!=', 'cancelled')->sum('agreed_price');
+                            $vehicleRentalsTotal = $chargeToRoomRentals
+                                ->where('status', '!=', 'cancelled')
+                                ->sum('agreed_price');
                             $chargeToRoomTotal = $chargeToRoomTrx->where('status', 'completed')->sum('total_amount');
                             $totalBilledToRoom = $vehicleRentalsTotal + $chargeToRoomTotal;
 
-                            $paidDirectRentalsTotal = $paidDirectRentals->where('status', '!=', 'cancelled')->sum('agreed_price');
+                            $paidDirectRentalsTotal = $paidDirectRentals
+                                ->where('status', '!=', 'cancelled')
+                                ->sum('agreed_price');
                             $paidDirectTrxTotal = $paidDirectTrx->where('status', 'completed')->sum('total_amount');
                             $totalPaidDirect = $paidDirectRentalsTotal + $paidDirectTrxTotal;
                         @endphp
@@ -299,29 +308,37 @@
                         <!-- ============================================================== -->
                         <!-- KELOMPOK 1: FASILITAS & LAYANAN DITAGIHKAN KE KAMAR (MASUK BILL) -->
                         <!-- ============================================================== -->
-                        <div class="rounded-2xl border border-blue-200 bg-blue-50/20 dark:border-blue-900/40 dark:bg-blue-950/10 p-4 sm:p-6 space-y-5">
+                        <div
+                            class="rounded-2xl border border-blue-200 bg-blue-50/20 dark:border-blue-900/40 dark:bg-blue-950/10 p-4 sm:p-6 space-y-5">
                             <!-- Header Kelompok Ditagihkan -->
-                            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-blue-100 dark:border-blue-900/30 pb-4">
+                            <div
+                                class="flex flex-wrap items-center justify-between gap-3 border-b border-blue-100 dark:border-blue-900/30 pb-4">
                                 <div class="flex items-start gap-3">
-                                    <div class="p-2 rounded-xl bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 shrink-0 mt-0.5">
+                                    <div
+                                        class="p-2 rounded-xl bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 shrink-0 mt-0.5">
                                         <x-svg.page class="w-5 h-5" />
                                     </div>
                                     <div>
                                         <div class="flex flex-wrap items-center gap-2">
-                                            <h4 class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider">
+                                            <h4
+                                                class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider">
                                                 Ditagihkan ke Kamar (Masuk Bill Check-out)
                                             </h4>
-                                            <span class="px-2.5 py-0.5 text-[10px] font-bold rounded-full bg-blue-100 text-blue-800 dark:bg-blue-500/25 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30">
-                                                {{ ($chargeToRoomRentals->isNotEmpty() ? $chargeToRoomRentals->count() : 0) + $chargeToRoomTrx->count() }} Item/Pesanan
+                                            <span
+                                                class="px-2.5 py-0.5 text-[10px] font-bold rounded-full bg-blue-100 text-blue-800 dark:bg-blue-500/25 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30">
+                                                {{ ($chargeToRoomRentals->isNotEmpty() ? $chargeToRoomRentals->count() : 0) + $chargeToRoomTrx->count() }}
+                                                Item/Pesanan
                                             </span>
                                         </div>
                                         <p class="text-xs text-blue-700 dark:text-blue-300 mt-1 leading-relaxed">
-                                            Sewa kendaraan serta pesanan layanan/produk yang otomatis diakumulasikan ke dalam bill pelunasan saat tamu check-out.
+                                            Sewa kendaraan serta pesanan layanan/produk yang otomatis diakumulasikan ke
+                                            dalam bill pelunasan saat tamu check-out.
                                         </p>
                                     </div>
                                 </div>
                                 <div class="text-start sm:text-end">
-                                    <span class="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Subtotal Masuk Bill:</span>
+                                    <span class="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Subtotal
+                                        Masuk Bill:</span>
                                     <span class="text-base font-extrabold text-blue-700 dark:text-blue-400">
                                         Rp {{ number_format($totalBilledToRoom, 0, ',', '.') }}
                                     </span>
@@ -329,7 +346,8 @@
                             </div>
 
                             @if ($chargeToRoomRentals->isEmpty() && $chargeToRoomTrx->isEmpty())
-                                <div class="py-6 text-center text-xs text-gray-400 italic bg-white/50 dark:bg-gray-900/40 rounded-xl border border-dashed border-blue-100 dark:border-blue-900/30">
+                                <div
+                                    class="py-6 text-center text-xs text-gray-400 italic bg-white/50 dark:bg-gray-900/40 rounded-xl border border-dashed border-blue-100 dark:border-blue-900/30">
                                     Tidak ada sewa kendaraan maupun pesanan layanan yang dibebankan ke kamar.
                                 </div>
                             @else
@@ -337,9 +355,12 @@
                                 @if ($chargeToRoomRentals->isNotEmpty())
                                     <div class="space-y-3">
                                         <div class="flex items-center justify-between pb-1">
-                                            <h5 class="text-xs font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wider flex items-center gap-1.5">
-                                                <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h8m-8 4h8m-8 4h8M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" />
+                                            <h5
+                                                class="text-xs font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wider flex items-center gap-1.5">
+                                                <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none"
+                                                    viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                        d="M8 7h8m-8 4h8m-8 4h8M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" />
                                                 </svg>
                                                 Sewa Kendaraan Homestay ({{ $chargeToRoomRentals->count() }} Unit/Tipe)
                                             </h5>
@@ -350,11 +371,13 @@
 
                                         <div class="space-y-3">
                                             @foreach ($chargeToRoomRentals as $rental)
-                                                <div class="rounded-xl border border-blue-200/70 bg-white dark:border-blue-900/30 dark:bg-gray-900 p-4 shadow-xs">
+                                                <div
+                                                    class="rounded-xl border border-blue-200/70 bg-white dark:border-blue-900/30 dark:bg-gray-900 p-4 shadow-xs">
                                                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                                                         <div>
                                                             <div class="flex items-center gap-2 mb-1">
-                                                                <span class="px-2 py-0.5 text-[10px] font-bold rounded-md bg-blue-100 text-blue-800 dark:bg-blue-500/20 dark:text-blue-300">
+                                                                <span
+                                                                    class="px-2 py-0.5 text-[10px] font-bold rounded-md bg-blue-100 text-blue-800 dark:bg-blue-500/20 dark:text-blue-300">
                                                                     SEWA KENDARAAN
                                                                 </span>
                                                                 <span class="font-bold text-gray-800 dark:text-white">
@@ -362,44 +385,61 @@
                                                                 </span>
                                                             </div>
                                                             <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                                                                {{ $rental->quantity }} Unit • {{ $rental->rental_days }} Hari Sewa
+                                                                {{ $rental->quantity }} Unit • {{ $rental->rental_days }}
+                                                                Hari Sewa
                                                                 @if ($rental->daily_rate_snapshot > 0)
-                                                                    (Rp {{ number_format($rental->daily_rate_snapshot, 0, ',', '.') }} / hari)
+                                                                    (Rp
+                                                                    {{ number_format($rental->daily_rate_snapshot, 0, ',', '.') }}
+                                                                    / hari)
                                                                 @endif
                                                             </div>
                                                             @if ($rental->notes)
-                                                                <div class="text-xs text-gray-400 mt-1 italic">Catatan: {{ $rental->notes }}</div>
+                                                                <div class="text-xs text-gray-400 mt-1 italic">Catatan:
+                                                                    {{ $rental->notes }}</div>
                                                             @endif
                                                         </div>
                                                         <div class="md:text-end">
                                                             <div class="flex flex-wrap md:justify-end items-center gap-2">
-                                                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold {{ $rental->status === 'active' ? 'bg-success-50 text-success-700 dark:bg-success-500/15 dark:text-success-400' : 'bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-400' }}">
+                                                                <span
+                                                                    class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold {{ $rental->status === 'active' ? 'bg-success-50 text-success-700 dark:bg-success-500/15 dark:text-success-400' : 'bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-400' }}">
                                                                     {{ $rental->status === 'active' ? 'Aktif' : 'Dibatalkan' }}
                                                                 </span>
-                                                                <span class="font-bold text-blue-700 dark:text-blue-400 text-base">
-                                                                    Rp {{ number_format($rental->agreed_price, 0, ',', '.') }}
+                                                                <span
+                                                                    class="font-bold text-blue-700 dark:text-blue-400 text-base">
+                                                                    Rp
+                                                                    {{ number_format($rental->agreed_price, 0, ',', '.') }}
                                                                 </span>
                                                                 @if ($rental->status === 'active' && in_array($reservation->status->value, ['pending', 'confirmed', 'checked_in']))
-                                                                    <form action="{{ route('reservations.vehicle-rentals.cancel', [$reservation, $rental]) }}" method="POST" class="inline"
+                                                                    <form
+                                                                        action="{{ route('reservations.vehicle-rentals.cancel', [$reservation, $rental]) }}"
+                                                                        method="POST" class="inline"
                                                                         onsubmit="return confirm('Batalkan pesanan sewa kendaraan {{ $rental->vehicle_name_snapshot }}? Stok kendaraan akan otomatis dikembalikan.');">
                                                                         @csrf
-                                                                        <input type="hidden" name="cancellation_reason" value="Dibatalkan oleh staf via detail reservasi">
-                                                                        <button type="submit" class="text-xs text-red-500 hover:text-red-700 dark:text-red-400 hover:underline">
+                                                                        <input type="hidden" name="cancellation_reason"
+                                                                            value="Dibatalkan oleh staf via detail reservasi">
+                                                                        <button type="submit"
+                                                                            class="text-xs text-red-500 hover:text-red-700 dark:text-red-400 hover:underline">
                                                                             Batal
                                                                         </button>
                                                                     </form>
                                                                 @endif
                                                             </div>
-                                                            <div class="text-[11px] text-blue-600 dark:text-blue-400 mt-0.5">
+                                                            <div
+                                                                class="text-[11px] text-blue-600 dark:text-blue-400 mt-0.5">
                                                                 Ditagihkan ke invoice homestay (ADR 0004).
                                                             </div>
                                                         </div>
                                                     </div>
 
-                                                    <div class="mt-3 pt-2.5 border-t border-gray-100 dark:border-gray-800 flex items-center gap-3 text-xs text-gray-500">
-                                                        <div>Mulai: <strong class="text-gray-700 dark:text-gray-300">{{ $rental->rental_start_at?->format('d M Y, H:i') ?? '-' }}</strong></div>
+                                                    <div
+                                                        class="mt-3 pt-2.5 border-t border-gray-100 dark:border-gray-800 flex items-center gap-3 text-xs text-gray-500">
+                                                        <div>Mulai: <strong
+                                                                class="text-gray-700 dark:text-gray-300">{{ $rental->rental_start_at?->format('d M Y, H:i') ?? '-' }}</strong>
+                                                        </div>
                                                         <div>→</div>
-                                                        <div>Selesai: <strong class="text-gray-700 dark:text-gray-300">{{ $rental->rental_end_at?->format('d M Y, H:i') ?? '-' }}</strong></div>
+                                                        <div>Selesai: <strong
+                                                                class="text-gray-700 dark:text-gray-300">{{ $rental->rental_end_at?->format('d M Y, H:i') ?? '-' }}</strong>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             @endforeach
@@ -408,9 +448,11 @@
                                 @endif
 
                                 <!-- 1B. Sub-blok: Pesanan Layanan & Produk Kamar (Charge to Room) -->
-                                <div class="space-y-3 {{ $chargeToRoomRentals->isNotEmpty() ? 'pt-4 border-t border-blue-100 dark:border-blue-900/30' : '' }}">
+                                <div
+                                    class="space-y-3 {{ $chargeToRoomRentals->isNotEmpty() ? 'pt-4 border-t border-blue-100 dark:border-blue-900/30' : '' }}">
                                     <div class="flex items-center justify-between pb-1">
-                                        <h5 class="text-xs font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wider flex items-center gap-1.5">
+                                        <h5
+                                            class="text-xs font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wider flex items-center gap-1.5">
                                             <x-svg.list class="w-4 h-4 text-blue-600 dark:text-blue-400" />
                                             Pesanan Layanan &amp; Produk Kamar ({{ $chargeToRoomTrx->count() }})
                                         </h5>
@@ -420,20 +462,23 @@
                                     </div>
 
                                     @if ($chargeToRoomTrx->isEmpty())
-                                        <div class="py-4 text-center text-xs text-gray-400 italic bg-white/40 dark:bg-gray-900/30 rounded-xl border border-dashed border-blue-100 dark:border-blue-900/20">
+                                        <div
+                                            class="py-4 text-center text-xs text-gray-400 italic bg-white/40 dark:bg-gray-900/30 rounded-xl border border-dashed border-blue-100 dark:border-blue-900/20">
                                             Belum ada pesanan layanan atau produk yang dibebankan ke kamar.
                                         </div>
                                     @else
                                         <div class="space-y-3">
                                             @foreach ($chargeToRoomTrx as $trx)
-                                                <div class="rounded-xl border border-blue-200/70 bg-white dark:border-blue-900/30 dark:bg-gray-900 p-3.5 space-y-2.5 shadow-xs">
+                                                <div
+                                                    class="rounded-xl border border-blue-200/70 bg-white dark:border-blue-900/30 dark:bg-gray-900 p-3.5 space-y-2.5 shadow-xs">
                                                     <div class="flex flex-wrap items-center justify-between gap-2">
                                                         <div class="flex flex-wrap items-center gap-2">
                                                             <span class="font-bold text-xs text-gray-900 dark:text-white">
                                                                 #{{ $trx->transaction_number }}
                                                             </span>
                                                             @if ($trx->room)
-                                                                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">
+                                                                <span
+                                                                    class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">
                                                                     Kamar {{ $trx->room->room_number }}
                                                                 </span>
                                                             @endif
@@ -442,18 +487,26 @@
                                                             </span>
                                                         </div>
                                                         <div class="flex items-center gap-2">
-                                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold {{ $trx->status === 'completed' ? 'bg-success-50 text-success-700 dark:bg-success-500/15 dark:text-success-400' : 'bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-400' }}">
+                                                            <span
+                                                                class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold {{ $trx->status === 'completed' ? 'bg-success-50 text-success-700 dark:bg-success-500/15 dark:text-success-400' : 'bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-400' }}">
                                                                 {{ $trx->status === 'completed' ? 'Selesai (Aktif)' : 'Dibatalkan' }}
                                                             </span>
-                                                            <span class="font-bold text-xs text-blue-700 dark:text-blue-400">
+                                                            <span
+                                                                class="font-bold text-xs text-blue-700 dark:text-blue-400">
                                                                 Rp {{ number_format($trx->total_amount, 0, ',', '.') }}
                                                             </span>
-                                                            @if ($trx->status === 'completed' && ($reservation->status->value === 'checked_in' || $reservation->status->value === 'confirmed'))
-                                                                <form action="{{ route('service-transactions.cancel', $trx) }}" method="POST" class="inline"
+                                                            @if (
+                                                                $trx->status === 'completed' &&
+                                                                    ($reservation->status->value === 'checked_in' || $reservation->status->value === 'confirmed'))
+                                                                <form
+                                                                    action="{{ route('service-transactions.cancel', $trx) }}"
+                                                                    method="POST" class="inline"
                                                                     onsubmit="return confirm('Batalkan transaksi pesanan #{{ $trx->transaction_number }}? Stok produk fisik akan otomatis dikembalikan.');">
                                                                     @csrf
-                                                                    <input type="hidden" name="cancellation_reason" value="Dibatalkan oleh staf via detail reservasi">
-                                                                    <button type="submit" class="text-xs text-red-500 hover:text-red-700 dark:text-red-400 hover:underline">
+                                                                    <input type="hidden" name="cancellation_reason"
+                                                                        value="Dibatalkan oleh staf via detail reservasi">
+                                                                    <button type="submit"
+                                                                        class="text-xs text-red-500 hover:text-red-700 dark:text-red-400 hover:underline">
                                                                         Batal
                                                                     </button>
                                                                 </form>
@@ -462,24 +515,34 @@
                                                     </div>
 
                                                     <!-- Rincian Item Pesanan -->
-                                                    <div class="bg-gray-50/70 dark:bg-gray-800/40 rounded-lg p-2.5 text-xs space-y-1.5 border border-gray-100 dark:border-gray-800">
+                                                    <div
+                                                        class="bg-gray-50/70 dark:bg-gray-800/40 rounded-lg p-2.5 text-xs space-y-1.5 border border-gray-100 dark:border-gray-800">
                                                         @foreach ($trx->items as $item)
-                                                            <div class="flex justify-between items-center text-gray-700 dark:text-gray-300">
+                                                            <div
+                                                                class="flex justify-between items-center text-gray-700 dark:text-gray-300">
                                                                 <div>
-                                                                    <span class="font-medium text-gray-900 dark:text-white">{{ $item->service_name_snapshot }}</span>
-                                                                    <span class="text-gray-400 text-[11px] ms-1">({{ $item->quantity }} x Rp {{ number_format($item->unit_price_snapshot, 0, ',', '.') }})</span>
+                                                                    <span
+                                                                        class="font-medium text-gray-900 dark:text-white">{{ $item->service_name_snapshot }}</span>
+                                                                    <span
+                                                                        class="text-gray-400 text-[11px] ms-1">({{ $item->quantity }}
+                                                                        x Rp
+                                                                        {{ number_format($item->unit_price_snapshot, 0, ',', '.') }})</span>
                                                                     @if ($item->notes)
-                                                                        <span class="text-[10px] text-gray-400 italic block">Ket: {{ $item->notes }}</span>
+                                                                        <span
+                                                                            class="text-[10px] text-gray-400 italic block">Ket:
+                                                                            {{ $item->notes }}</span>
                                                                     @endif
                                                                 </div>
-                                                                <span class="font-semibold text-gray-800 dark:text-gray-200">
+                                                                <span
+                                                                    class="font-semibold text-gray-800 dark:text-gray-200">
                                                                     Rp {{ number_format($item->line_total, 0, ',', '.') }}
                                                                 </span>
                                                             </div>
                                                         @endforeach
                                                     </div>
                                                     @if ($trx->notes)
-                                                        <div class="text-[11px] text-gray-400 italic mt-0.5 ms-1">Catatan: {{ $trx->notes }}</div>
+                                                        <div class="text-[11px] text-gray-400 italic mt-0.5 ms-1">Catatan:
+                                                            {{ $trx->notes }}</div>
                                                     @endif
                                                 </div>
                                             @endforeach
@@ -492,29 +555,37 @@
                         <!-- ============================================================== -->
                         <!-- KELOMPOK 2: LAYANAN BAYAR LANGSUNG DI KASIR (LUNAS) -->
                         <!-- ============================================================== -->
-                        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/20 dark:border-emerald-900/40 dark:bg-emerald-950/10 p-4 sm:p-6 space-y-5">
+                        <div
+                            class="rounded-2xl border border-emerald-200 bg-emerald-50/20 dark:border-emerald-900/40 dark:bg-emerald-950/10 p-4 sm:p-6 space-y-5">
                             <!-- Header Kelompok Bayar Langsung -->
-                            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 dark:border-emerald-900/30 pb-4">
+                            <div
+                                class="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 dark:border-emerald-900/30 pb-4">
                                 <div class="flex items-start gap-3">
-                                    <div class="p-2 rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 shrink-0 mt-0.5">
+                                    <div
+                                        class="p-2 rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 shrink-0 mt-0.5">
                                         <x-svg.check-circle class="w-5 h-5" />
                                     </div>
                                     <div>
                                         <div class="flex flex-wrap items-center gap-2">
-                                            <h4 class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider">
+                                            <h4
+                                                class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider">
                                                 Bayar Langsung di Kasir (Lunas)
                                             </h4>
-                                            <span class="px-2.5 py-0.5 text-[10px] font-bold rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-500/25 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30">
-                                                {{ ($paidDirectRentals->isNotEmpty() ? $paidDirectRentals->count() : 0) + $paidDirectTrx->count() }} Item/Pesanan
+                                            <span
+                                                class="px-2.5 py-0.5 text-[10px] font-bold rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-500/25 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30">
+                                                {{ ($paidDirectRentals->isNotEmpty() ? $paidDirectRentals->count() : 0) + $paidDirectTrx->count() }}
+                                                Item/Pesanan
                                             </span>
                                         </div>
                                         <p class="text-xs text-emerald-700 dark:text-emerald-300 mt-1 leading-relaxed">
-                                            Tamu telah membayar tunai saat pemesanan. Tidak ditagihkan lagi pada bill kamar check-out.
+                                            Tamu telah membayar tunai saat pemesanan. Tidak ditagihkan lagi pada bill kamar
+                                            check-out.
                                         </p>
                                     </div>
                                 </div>
                                 <div class="text-start sm:text-end">
-                                    <span class="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Total Lunas Kasir:</span>
+                                    <span class="text-[11px] text-gray-500 dark:text-gray-400 block font-medium">Total
+                                        Lunas Kasir:</span>
                                     <span class="text-base font-extrabold text-emerald-700 dark:text-emerald-400">
                                         Rp {{ number_format($totalPaidDirect, 0, ',', '.') }}
                                     </span>
@@ -522,7 +593,8 @@
                             </div>
 
                             @if ($paidDirectRentals->isEmpty() && $paidDirectTrx->isEmpty())
-                                <div class="py-6 text-center text-xs text-gray-400 italic bg-white/50 dark:bg-gray-900/40 rounded-xl border border-dashed border-emerald-100 dark:border-emerald-900/30">
+                                <div
+                                    class="py-6 text-center text-xs text-gray-400 italic bg-white/50 dark:bg-gray-900/40 rounded-xl border border-dashed border-emerald-100 dark:border-emerald-900/30">
                                     Tidak ada sewa kendaraan maupun pesanan layanan yang dibayar langsung di kasir.
                                 </div>
                             @else
@@ -530,9 +602,12 @@
                                 @if ($paidDirectRentals->isNotEmpty())
                                     <div class="space-y-3">
                                         <div class="flex items-center justify-between pb-1">
-                                            <h5 class="text-xs font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wider flex items-center gap-1.5">
-                                                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h8m-8 4h8m-8 4h8M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" />
+                                            <h5
+                                                class="text-xs font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wider flex items-center gap-1.5">
+                                                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="none"
+                                                    viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                        d="M8 7h8m-8 4h8m-8 4h8M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" />
                                                 </svg>
                                                 Sewa Kendaraan (Lunas Kasir) ({{ $paidDirectRentals->count() }} Unit/Tipe)
                                             </h5>
@@ -543,11 +618,13 @@
 
                                         <div class="space-y-3">
                                             @foreach ($paidDirectRentals as $rental)
-                                                <div class="rounded-xl border border-emerald-200/70 bg-white dark:border-emerald-900/30 dark:bg-gray-900 p-4 shadow-xs">
+                                                <div
+                                                    class="rounded-xl border border-emerald-200/70 bg-white dark:border-emerald-900/30 dark:bg-gray-900 p-4 shadow-xs">
                                                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                                                         <div>
                                                             <div class="flex items-center gap-2 mb-1">
-                                                                <span class="px-2 py-0.5 text-[10px] font-bold rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
+                                                                <span
+                                                                    class="px-2 py-0.5 text-[10px] font-bold rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
                                                                     SEWA KENDARAAN (LUNAS)
                                                                 </span>
                                                                 <span class="font-bold text-gray-800 dark:text-white">
@@ -555,44 +632,61 @@
                                                                 </span>
                                                             </div>
                                                             <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                                                                {{ $rental->quantity }} Unit • {{ $rental->rental_days }} Hari Sewa
+                                                                {{ $rental->quantity }} Unit • {{ $rental->rental_days }}
+                                                                Hari Sewa
                                                                 @if ($rental->daily_rate_snapshot > 0)
-                                                                    (Rp {{ number_format($rental->daily_rate_snapshot, 0, ',', '.') }} / hari)
+                                                                    (Rp
+                                                                    {{ number_format($rental->daily_rate_snapshot, 0, ',', '.') }}
+                                                                    / hari)
                                                                 @endif
                                                             </div>
                                                             @if ($rental->notes)
-                                                                <div class="text-xs text-gray-400 mt-1 italic">Catatan: {{ $rental->notes }}</div>
+                                                                <div class="text-xs text-gray-400 mt-1 italic">Catatan:
+                                                                    {{ $rental->notes }}</div>
                                                             @endif
                                                         </div>
                                                         <div class="md:text-end">
                                                             <div class="flex flex-wrap md:justify-end items-center gap-2">
-                                                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold {{ $rental->status === 'active' ? 'bg-success-50 text-success-700 dark:bg-success-500/15 dark:text-success-400' : 'bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-400' }}">
+                                                                <span
+                                                                    class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold {{ $rental->status === 'active' ? 'bg-success-50 text-success-700 dark:bg-success-500/15 dark:text-success-400' : 'bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-400' }}">
                                                                     {{ $rental->status === 'active' ? 'Lunas Kasir' : 'Dibatalkan' }}
                                                                 </span>
-                                                                <span class="font-bold text-emerald-700 dark:text-emerald-400 text-base">
-                                                                    Rp {{ number_format($rental->agreed_price, 0, ',', '.') }}
+                                                                <span
+                                                                    class="font-bold text-emerald-700 dark:text-emerald-400 text-base">
+                                                                    Rp
+                                                                    {{ number_format($rental->agreed_price, 0, ',', '.') }}
                                                                 </span>
                                                                 @if ($rental->status === 'active' && in_array($reservation->status->value, ['pending', 'confirmed', 'checked_in']))
-                                                                    <form action="{{ route('reservations.vehicle-rentals.cancel', [$reservation, $rental]) }}" method="POST" class="inline"
+                                                                    <form
+                                                                        action="{{ route('reservations.vehicle-rentals.cancel', [$reservation, $rental]) }}"
+                                                                        method="POST" class="inline"
                                                                         onsubmit="return confirm('Batalkan pesanan sewa kendaraan {{ $rental->vehicle_name_snapshot }}? Stok kendaraan akan otomatis dikembalikan.');">
                                                                         @csrf
-                                                                        <input type="hidden" name="cancellation_reason" value="Dibatalkan oleh staf via detail reservasi">
-                                                                        <button type="submit" class="text-xs text-red-500 hover:text-red-700 dark:text-red-400 hover:underline">
+                                                                        <input type="hidden" name="cancellation_reason"
+                                                                            value="Dibatalkan oleh staf via detail reservasi">
+                                                                        <button type="submit"
+                                                                            class="text-xs text-red-500 hover:text-red-700 dark:text-red-400 hover:underline">
                                                                             Batal
                                                                         </button>
                                                                     </form>
                                                                 @endif
                                                             </div>
-                                                            <div class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-0.5">
+                                                            <div
+                                                                class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-0.5">
                                                                 Dibayar tunai langsung di kasir (tidak masuk tagihan kamar).
                                                             </div>
                                                         </div>
                                                     </div>
 
-                                                    <div class="mt-3 pt-2.5 border-t border-gray-100 dark:border-gray-800 flex items-center gap-3 text-xs text-gray-500">
-                                                        <div>Mulai: <strong class="text-gray-700 dark:text-gray-300">{{ $rental->rental_start_at?->format('d M Y, H:i') ?? '-' }}</strong></div>
+                                                    <div
+                                                        class="mt-3 pt-2.5 border-t border-gray-100 dark:border-gray-800 flex items-center gap-3 text-xs text-gray-500">
+                                                        <div>Mulai: <strong
+                                                                class="text-gray-700 dark:text-gray-300">{{ $rental->rental_start_at?->format('d M Y, H:i') ?? '-' }}</strong>
+                                                        </div>
                                                         <div>→</div>
-                                                        <div>Selesai: <strong class="text-gray-700 dark:text-gray-300">{{ $rental->rental_end_at?->format('d M Y, H:i') ?? '-' }}</strong></div>
+                                                        <div>Selesai: <strong
+                                                                class="text-gray-700 dark:text-gray-300">{{ $rental->rental_end_at?->format('d M Y, H:i') ?? '-' }}</strong>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             @endforeach
@@ -601,10 +695,12 @@
                                 @endif
 
                                 <!-- 2B. Sub-blok: Pesanan Layanan & Produk Kamar (Lunas Kasir) -->
-                                <div class="space-y-3 {{ $paidDirectRentals->isNotEmpty() ? 'pt-4 border-t border-emerald-100 dark:border-emerald-900/30' : '' }}">
+                                <div
+                                    class="space-y-3 {{ $paidDirectRentals->isNotEmpty() ? 'pt-4 border-t border-emerald-100 dark:border-emerald-900/30' : '' }}">
                                     @if ($paidDirectRentals->isNotEmpty() && $paidDirectTrx->isNotEmpty())
                                         <div class="flex items-center justify-between pb-1">
-                                            <h5 class="text-xs font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wider flex items-center gap-1.5">
+                                            <h5
+                                                class="text-xs font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wider flex items-center gap-1.5">
                                                 <x-svg.list class="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                                                 Pesanan Layanan &amp; Produk Kamar ({{ $paidDirectTrx->count() }})
                                             </h5>
@@ -616,14 +712,16 @@
 
                                     <div class="space-y-3">
                                         @foreach ($paidDirectTrx as $trx)
-                                            <div class="rounded-xl border border-emerald-200/70 bg-white dark:border-emerald-900/30 dark:bg-gray-900 p-3.5 space-y-2.5 shadow-xs">
+                                            <div
+                                                class="rounded-xl border border-emerald-200/70 bg-white dark:border-emerald-900/30 dark:bg-gray-900 p-3.5 space-y-2.5 shadow-xs">
                                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                                     <div class="flex flex-wrap items-center gap-2">
                                                         <span class="font-bold text-xs text-gray-900 dark:text-white">
                                                             #{{ $trx->transaction_number }}
                                                         </span>
                                                         @if ($trx->room)
-                                                            <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">
+                                                            <span
+                                                                class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">
                                                                 Kamar {{ $trx->room->room_number }}
                                                             </span>
                                                         @endif
@@ -632,18 +730,26 @@
                                                         </span>
                                                     </div>
                                                     <div class="flex items-center gap-2">
-                                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold {{ $trx->status === 'completed' ? 'bg-success-50 text-success-700 dark:bg-success-500/15 dark:text-success-400' : 'bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-400' }}">
+                                                        <span
+                                                            class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold {{ $trx->status === 'completed' ? 'bg-success-50 text-success-700 dark:bg-success-500/15 dark:text-success-400' : 'bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-400' }}">
                                                             {{ $trx->status === 'completed' ? 'Selesai (Aktif)' : 'Dibatalkan' }}
                                                         </span>
-                                                        <span class="font-bold text-xs text-emerald-700 dark:text-emerald-400">
+                                                        <span
+                                                            class="font-bold text-xs text-emerald-700 dark:text-emerald-400">
                                                             Rp {{ number_format($trx->total_amount, 0, ',', '.') }}
                                                         </span>
-                                                        @if ($trx->status === 'completed' && ($reservation->status->value === 'checked_in' || $reservation->status->value === 'confirmed'))
-                                                            <form action="{{ route('service-transactions.cancel', $trx) }}" method="POST" class="inline"
+                                                        @if (
+                                                            $trx->status === 'completed' &&
+                                                                ($reservation->status->value === 'checked_in' || $reservation->status->value === 'confirmed'))
+                                                            <form
+                                                                action="{{ route('service-transactions.cancel', $trx) }}"
+                                                                method="POST" class="inline"
                                                                 onsubmit="return confirm('Batalkan transaksi pesanan #{{ $trx->transaction_number }}? Stok produk fisik akan otomatis dikembalikan.');">
                                                                 @csrf
-                                                                <input type="hidden" name="cancellation_reason" value="Dibatalkan oleh staf via detail reservasi">
-                                                                <button type="submit" class="text-xs text-red-500 hover:text-red-700 dark:text-red-400 hover:underline">
+                                                                <input type="hidden" name="cancellation_reason"
+                                                                    value="Dibatalkan oleh staf via detail reservasi">
+                                                                <button type="submit"
+                                                                    class="text-xs text-red-500 hover:text-red-700 dark:text-red-400 hover:underline">
                                                                     Batal
                                                                 </button>
                                                             </form>
@@ -652,14 +758,22 @@
                                                 </div>
 
                                                 <!-- Rincian Item Pesanan -->
-                                                <div class="bg-gray-50/70 dark:bg-gray-800/40 rounded-lg p-2.5 text-xs space-y-1.5 border border-gray-100 dark:border-gray-800">
+                                                <div
+                                                    class="bg-gray-50/70 dark:bg-gray-800/40 rounded-lg p-2.5 text-xs space-y-1.5 border border-gray-100 dark:border-gray-800">
                                                     @foreach ($trx->items as $item)
-                                                        <div class="flex justify-between items-center text-gray-700 dark:text-gray-300">
+                                                        <div
+                                                            class="flex justify-between items-center text-gray-700 dark:text-gray-300">
                                                             <div>
-                                                                <span class="font-medium text-gray-900 dark:text-white">{{ $item->service_name_snapshot }}</span>
-                                                                <span class="text-gray-400 text-[11px] ms-1">({{ $item->quantity }} x Rp {{ number_format($item->unit_price_snapshot, 0, ',', '.') }})</span>
+                                                                <span
+                                                                    class="font-medium text-gray-900 dark:text-white">{{ $item->service_name_snapshot }}</span>
+                                                                <span
+                                                                    class="text-gray-400 text-[11px] ms-1">({{ $item->quantity }}
+                                                                    x Rp
+                                                                    {{ number_format($item->unit_price_snapshot, 0, ',', '.') }})</span>
                                                                 @if ($item->notes)
-                                                                    <span class="text-[10px] text-gray-400 italic block">Ket: {{ $item->notes }}</span>
+                                                                    <span
+                                                                        class="text-[10px] text-gray-400 italic block">Ket:
+                                                                        {{ $item->notes }}</span>
                                                                 @endif
                                                             </div>
                                                             <span class="font-semibold text-gray-800 dark:text-gray-200">
@@ -669,7 +783,8 @@
                                                     @endforeach
                                                 </div>
                                                 @if ($trx->notes)
-                                                    <div class="text-[11px] text-gray-400 italic mt-0.5 ms-1">Catatan: {{ $trx->notes }}</div>
+                                                    <div class="text-[11px] text-gray-400 italic mt-0.5 ms-1">Catatan:
+                                                        {{ $trx->notes }}</div>
                                                 @endif
                                             </div>
                                         @endforeach
@@ -747,14 +862,19 @@
                         @php
                             $roomBaseSum = $reservation->rooms->sum(fn($r) => $r->room_price_snapshot * $r->nights);
                             $earlySurchargeSum = $reservation->rooms->sum('early_checkin_surcharge');
-                            $vehicleChargeToRoomSum = $chargeToRoomRentals->where('status', '!=', 'cancelled')->sum('agreed_price');
-                            $vehiclePaidDirectSum = $paidDirectRentals->where('status', '!=', 'cancelled')->sum('agreed_price');
+                            $vehicleChargeToRoomSum = $chargeToRoomRentals
+                                ->where('status', '!=', 'cancelled')
+                                ->sum('agreed_price');
+                            $vehiclePaidDirectSum = $paidDirectRentals
+                                ->where('status', '!=', 'cancelled')
+                                ->sum('agreed_price');
                             $servicesChargeToRoomSum = $reservation->serviceTransactions
                                 ->where('status', 'completed')
                                 ->where('billing_type', 'charge_to_room')
                                 ->sum('total_amount');
                             $servicesPaidDirectSum = $paidDirectRentalsTotal + $paidDirectTrxTotal;
-                            $grandTotalBillEst = $roomBaseSum + $earlySurchargeSum + $vehicleChargeToRoomSum + $servicesChargeToRoomSum;
+                            $grandTotalBillEst =
+                                $roomBaseSum + $earlySurchargeSum + $vehicleChargeToRoomSum + $servicesChargeToRoomSum;
                         @endphp
 
                         <div class="flex justify-between text-gray-600 dark:text-gray-400">
@@ -780,15 +900,18 @@
 
                         @if ($servicesChargeToRoomSum > 0)
                             <div class="flex justify-between text-blue-600 dark:text-blue-400">
-                                <span>Layanan &amp; Produk Kamar: <span class="text-[10px] font-semibold">(Beban Kamar)</span></span>
+                                <span>Layanan &amp; Produk Kamar: <span class="text-[10px] font-semibold">(Beban
+                                        Kamar)</span></span>
                                 <span class="font-medium">Rp
                                     {{ number_format($servicesChargeToRoomSum, 0, ',', '.') }}</span>
                             </div>
                         @endif
 
                         @if ($servicesPaidDirectSum > 0)
-                            <div class="flex justify-between text-emerald-600 dark:text-emerald-400 text-[11px] pt-1 border-t border-dashed border-gray-100 dark:border-gray-800">
-                                <span>Layanan &amp; Produk: <span class="text-[10px] font-semibold">(Bayar Kasir / Lunas)</span></span>
+                            <div
+                                class="flex justify-between text-emerald-600 dark:text-emerald-400 text-[11px] pt-1 border-t border-dashed border-gray-100 dark:border-gray-800">
+                                <span>Layanan &amp; Produk: <span class="text-[10px] font-semibold">(Bayar Kasir /
+                                        Lunas)</span></span>
                                 <span class="font-medium">Rp
                                     {{ number_format($servicesPaidDirectSum, 0, ',', '.') }}</span>
                             </div>
@@ -805,23 +928,31 @@
                 </div>
 
                 <!-- Kartu Bill & Pembayaran -->
-                <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
+                <div
+                    class="rounded-2xl border border-gray-200 bg-white p-5 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
                     @php
                         $activeInv = $reservation->activeInvoice;
-                        $hasVoidHistory = $reservation->invoices->where('status', \App\Enums\InvoiceStatus::VOID)->isNotEmpty();
-                        $voidInv = $hasVoidHistory ? $reservation->invoices->firstWhere('status', \App\Enums\InvoiceStatus::VOID) : null;
+                        $hasVoidHistory = $reservation->invoices
+                            ->where('status', \App\Enums\InvoiceStatus::VOID)
+                            ->isNotEmpty();
+                        $voidInv = $hasVoidHistory
+                            ? $reservation->invoices->firstWhere('status', \App\Enums\InvoiceStatus::VOID)
+                            : null;
                     @endphp
-                    <h3 class="text-sm font-semibold text-gray-800 dark:text-white border-b border-gray-100 dark:border-gray-800 pb-3 mb-3 flex items-center justify-between">
+                    <h3
+                        class="text-sm font-semibold text-gray-800 dark:text-white border-b border-gray-100 dark:border-gray-800 pb-3 mb-3 flex items-center justify-between">
                         <span class="flex items-center gap-2">
                             <x-svg.page class="w-4 h-4 text-gray-400" />
                             Bill &amp; Pembayaran
                         </span>
                         @if ($activeInv)
-                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold {{ $activeInv->status->badgeClass() }}">
+                            <span
+                                class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold {{ $activeInv->status->badgeClass() }}">
                                 {{ $activeInv->status->label() }}
                             </span>
                         @elseif ($hasVoidHistory)
-                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300">
+                            <span
+                                class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300">
                                 Bill Dibatalkan
                             </span>
                         @endif
@@ -831,7 +962,8 @@
                         <div class="space-y-2.5 text-xs">
                             <div class="flex justify-between items-center">
                                 <span class="text-gray-400">No. Bill:</span>
-                                <a href="{{ route('invoices.show', $activeInv) }}" class="font-bold text-brand-600 dark:text-brand-400 hover:underline">
+                                <a href="{{ route('invoices.show', $activeInv) }}"
+                                    class="font-bold text-brand-600 dark:text-brand-400 hover:underline">
                                     {{ $activeInv->invoice_number }}
                                 </a>
                             </div>
@@ -847,9 +979,11 @@
                                     Rp {{ number_format($activeInv->paid_amount, 0, ',', '.') }}
                                 </span>
                             </div>
-                            <div class="border-t border-gray-100 dark:border-gray-800 pt-2 flex justify-between items-center">
+                            <div
+                                class="border-t border-gray-100 dark:border-gray-800 pt-2 flex justify-between items-center">
                                 <span class="font-bold text-gray-800 dark:text-white">Sisa Tagihan:</span>
-                                <span class="font-extrabold {{ $activeInv->outstanding_balance > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400' }}">
+                                <span
+                                    class="font-extrabold {{ $activeInv->outstanding_balance > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400' }}">
                                     Rp {{ number_format($activeInv->outstanding_balance, 0, ',', '.') }}
                                 </span>
                             </div>
@@ -860,21 +994,25 @@
                                     <x-svg.eye class="w-3.5 h-3.5" />
                                     Buka Bill
                                 </a>
-                                <a href="{{ route('invoices.print', $activeInv) }}" target="_blank"
+                                {{-- <a href="{{ route('invoices.print', $activeInv) }}" target="_blank"
                                     class="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 rounded-xl transition text-center"
                                     title="Cetak Struk Thermal (80mm)">
                                     <x-svg.page class="w-3.5 h-3.5" />
                                     Struk (80mm)
-                                </a>
+                                </a> --}}
                             </div>
                         </div>
                     @else
                         <div class="text-center py-3">
                             @if ($hasVoidHistory && $voidInv)
-                                <div class="mb-3 p-2.5 rounded-lg bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/40 text-[11px] text-red-700 dark:text-red-300 text-start space-y-1">
-                                    <p class="font-semibold">Bill sebelumnya (#{{ $voidInv->invoice_number }}) telah dibatalkan (void).</p>
-                                    <p class="text-[10px] text-gray-500 dark:text-gray-400">Alasan: {{ $voidInv->void_reason ?? '-' }}</p>
-                                    <a href="{{ route('invoices.show', $voidInv) }}" class="underline text-red-600 dark:text-red-400 font-medium inline-block">
+                                <div
+                                    class="mb-3 p-2.5 rounded-lg bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/40 text-[11px] text-red-700 dark:text-red-300 text-start space-y-1">
+                                    <p class="font-semibold">Bill sebelumnya (#{{ $voidInv->invoice_number }}) telah
+                                        dibatalkan (void).</p>
+                                    <p class="text-[10px] text-gray-500 dark:text-gray-400">Alasan:
+                                        {{ $voidInv->void_reason ?? '-' }}</p>
+                                    <a href="{{ route('invoices.show', $voidInv) }}"
+                                        class="underline text-red-600 dark:text-red-400 font-medium inline-block">
                                         Lihat riwayat bill void →
                                     </a>
                                 </div>
@@ -1033,9 +1171,11 @@
                         $now = now()->timezone('Asia/Jakarta');
                         $nowHour = (int) $now->format('H');
                         $firstRoom = $reservation->rooms->first();
-                        $scheduledCheckInDate = $firstRoom ? $firstRoom->check_in_date->toDateString() : $reservation->check_in_date->toDateString();
+                        $scheduledCheckInDate = $firstRoom
+                            ? $firstRoom->check_in_date->toDateString()
+                            : $reservation->check_in_date->toDateString();
                         $isCheckInDayOrEarlier = $now->toDateString() <= $scheduledCheckInDate;
-                        $isEarlyNow = $isCheckInDayOrEarlier && ($nowHour < 8);
+                        $isEarlyNow = $isCheckInDayOrEarlier && $nowHour < 8;
                         $isLateArrivalDay = $now->toDateString() > $scheduledCheckInDate;
                     @endphp
 
@@ -1162,20 +1302,24 @@
                     @endphp
 
                     @if ($isSettled)
-                        <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-800 dark:text-emerald-400 text-xs">
+                        <div
+                            class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-800 dark:text-emerald-400 text-xs">
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-2">
                                     <x-svg.check-circle class="w-5 h-5 text-emerald-600 shrink-0" />
                                     <div>
                                         <span class="font-bold block">Tagihan LUNAS (Rp 0)</span>
-                                        <span class="text-[11px] text-emerald-700 dark:text-emerald-300">Seluruh biaya sewa kamar &amp; layanan telah diselesaikan. Tamu siap check-out.</span>
+                                        <span class="text-[11px] text-emerald-700 dark:text-emerald-300">Seluruh biaya sewa
+                                            kamar &amp; layanan telah diselesaikan. Tamu siap check-out.</span>
                                     </div>
                                 </div>
-                                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">LUNAS</span>
+                                <span
+                                    class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">LUNAS</span>
                             </div>
                         </div>
                     @elseif ($hasInvoice && $outstanding > 0)
-                        <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 text-amber-900 dark:text-amber-200 text-xs space-y-2.5">
+                        <div
+                            class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 text-amber-900 dark:text-amber-200 text-xs space-y-2.5">
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-2">
                                     <x-svg.alert class="w-5 h-5 text-amber-600 shrink-0" />
@@ -1196,13 +1340,15 @@
                         </div>
                     @else
                         <!-- Belum terbit bill tagihan -->
-                        <div class="p-3.5 rounded-xl bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/20 text-blue-900 dark:text-blue-200 text-xs space-y-2">
+                        <div
+                            class="p-3.5 rounded-xl bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/20 text-blue-900 dark:text-blue-200 text-xs space-y-2">
                             <div class="flex items-center gap-2">
                                 <x-svg.info-circle class="w-5 h-5 text-blue-600 shrink-0" />
                                 <span class="font-bold">Verifikasi Bill Tagihan Diperlukan</span>
                             </div>
                             <p class="text-[11px] text-blue-800 dark:text-blue-300 leading-relaxed">
-                                Bill tagihan final belum diterbitkan untuk reservasi ini. Silakan terbitkan bill terlebih dahulu sebelum check-out.
+                                Bill tagihan final belum diterbitkan untuk reservasi ini. Silakan terbitkan bill terlebih
+                                dahulu sebelum check-out.
                             </p>
                             <form action="{{ route('invoices.generate', $reservation) }}" method="POST">
                                 @csrf
@@ -1221,7 +1367,8 @@
                         <div class="flex items-start gap-2.5">
                             <x-svg.info-circle class="size-4 text-gray-400 shrink-0 mt-0.5" />
                             <div>
-                                <div class="font-bold text-gray-800 dark:text-white">Alur Pembersihan Kamar (Housekeeping)</div>
+                                <div class="font-bold text-gray-800 dark:text-white">Alur Pembersihan Kamar (Housekeeping)
+                                </div>
                                 <div class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">
                                     Setelah check-out diselesaikan, status operasional seluruh kamar pada reservasi ini
                                     otomatis dialihkan menjadi <strong>"Perlu Dibersihkan (Dirty)"</strong> agar dapat
@@ -1256,16 +1403,17 @@
 
         <!-- Modal Pelunasan Cepat Tagihan -->
         @if ($reservation->activeInvoice && $reservation->activeInvoice->outstanding_balance > 0)
-            <div x-show="showQuickPaymentModal" x-cloak
-                @click.self="showQuickPaymentModal = false"
+            <div x-show="showQuickPaymentModal" x-cloak @click.self="showQuickPaymentModal = false"
                 class="fixed inset-0 z-50 overflow-y-auto bg-gray-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-                <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-theme-xl dark:bg-gray-900 border border-gray-200 dark:border-gray-800">
+                <div
+                    class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-theme-xl dark:bg-gray-900 border border-gray-200 dark:border-gray-800">
                     <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3 mb-4">
                         <h3 class="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
                             <x-svg.plus class="w-5 h-5 text-emerald-600" />
                             Catat Pelunasan Tagihan #{{ $reservation->activeInvoice->invoice_number }}
                         </h3>
-                        <button type="button" @click="showQuickPaymentModal = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+                        <button type="button" @click="showQuickPaymentModal = false"
+                            class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
                             <x-svg.x class="size-5" />
                         </button>
                     </div>
@@ -1274,10 +1422,13 @@
                         x-data="{ amount: '{{ old('amount', $reservation->activeInvoice->outstanding_balance) }}' }">
                         @csrf
                         <div class="space-y-4 text-xs sm:text-sm">
-                            <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 flex justify-between items-center text-xs">
+                            <div
+                                class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 flex justify-between items-center text-xs">
                                 <div>
-                                    <span class="block text-amber-800 dark:text-amber-300 font-medium">Sisa Tagihan Bill:</span>
-                                    <span class="text-[11px] text-amber-600 dark:text-amber-400">Total yang belum terlunasi</span>
+                                    <span class="block text-amber-800 dark:text-amber-300 font-medium">Sisa Tagihan
+                                        Bill:</span>
+                                    <span class="text-[11px] text-amber-600 dark:text-amber-400">Total yang belum
+                                        terlunasi</span>
                                 </div>
                                 <span class="text-base font-bold text-amber-700 dark:text-amber-400">
                                     Rp {{ number_format($reservation->activeInvoice->outstanding_balance, 0, ',', '.') }}
@@ -1285,7 +1436,8 @@
                             </div>
 
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
+                                <label
+                                    class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
                                     Metode Pembayaran <span class="text-red-500">*</span>
                                 </label>
                                 <x-ui.select name="payment_method_id" :defaultValue="old('payment_method_id', (string) ($paymentMethods->first()?->id ?? ''))">
@@ -1304,7 +1456,8 @@
 
                             <div>
                                 <div class="flex items-center justify-between mb-1.5">
-                                    <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+                                    <label
+                                        class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
                                         Nominal Pembayaran <span class="text-red-500">*</span>
                                     </label>
                                     <button type="button"
@@ -1313,22 +1466,26 @@
                                         Bayar Penuh (Pelunasan)
                                     </button>
                                 </div>
-                                <div class="flex rounded-xl border border-gray-300 bg-white shadow-theme-xs transition focus-within:border-brand-500 focus-within:ring-3 focus-within:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-800">
-                                    <span class="inline-flex items-center px-4 rounded-s-xl bg-gray-50 border-r border-gray-200 text-xs sm:text-sm font-bold text-gray-600 dark:bg-gray-900/50 dark:border-gray-700 dark:text-gray-400 select-none">
+                                <div
+                                    class="flex rounded-xl border border-gray-300 bg-white shadow-theme-xs transition focus-within:border-brand-500 focus-within:ring-3 focus-within:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-800">
+                                    <span
+                                        class="inline-flex items-center px-4 rounded-s-xl bg-gray-50 border-r border-gray-200 text-xs sm:text-sm font-bold text-gray-600 dark:bg-gray-900/50 dark:border-gray-700 dark:text-gray-400 select-none">
                                         Rp
                                     </span>
-                                    <input type="number" name="amount" x-model="amount"
-                                        min="1" max="{{ $reservation->activeInvoice->outstanding_balance }}" required
+                                    <input type="number" name="amount" x-model="amount" min="1"
+                                        max="{{ $reservation->activeInvoice->outstanding_balance }}" required
                                         placeholder="0"
                                         class="h-11 w-full rounded-e-xl border-none bg-transparent px-3.5 text-sm sm:text-base font-bold text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-0 dark:text-white [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
                                 </div>
                                 <p class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
-                                    Maksimal pelunasan: Rp {{ number_format($reservation->activeInvoice->outstanding_balance, 0, ',', '.') }}
+                                    Maksimal pelunasan: Rp
+                                    {{ number_format($reservation->activeInvoice->outstanding_balance, 0, ',', '.') }}
                                 </p>
                             </div>
 
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
+                                <label
+                                    class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
                                     Tanggal &amp; Waktu Pembayaran <span class="text-red-500">*</span>
                                 </label>
                                 <input type="datetime-local" name="paid_at"
@@ -1337,7 +1494,8 @@
                             </div>
 
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
+                                <label
+                                    class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
                                     Nomor Referensi (Opsional)
                                 </label>
                                 <input type="text" name="reference_number" placeholder="No. slip / referensi transfer"
@@ -1345,7 +1503,8 @@
                             </div>
                         </div>
 
-                        <div class="mt-6 flex items-center justify-end gap-3 border-t border-gray-100 dark:border-gray-800 pt-4">
+                        <div
+                            class="mt-6 flex items-center justify-end gap-3 border-t border-gray-100 dark:border-gray-800 pt-4">
                             <button type="button" @click="showQuickPaymentModal = false"
                                 class="px-4 py-2 text-xs font-medium text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 rounded-lg transition">
                                 Batal
@@ -1611,23 +1770,32 @@
                         </div>
 
                         <!-- Pilihan Metode Penagihan (Bebankan ke Kamar vs Bayar Tunai Langsung) -->
-                        <div class="p-3.5 rounded-xl bg-gray-50 dark:bg-gray-800/40 border border-gray-200 dark:border-gray-700">
+                        <div
+                            class="p-3.5 rounded-xl bg-gray-50 dark:bg-gray-800/40 border border-gray-200 dark:border-gray-700">
                             <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-2">
                                 Metode Penagihan Layanan
                             </label>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 cursor-pointer hover:border-brand-500 transition">
-                                    <input type="radio" name="billing_type" value="charge_to_room" checked class="mt-0.5 text-brand-500 focus:ring-brand-500">
+                                <label
+                                    class="flex items-start gap-2.5 p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 cursor-pointer hover:border-brand-500 transition">
+                                    <input type="radio" name="billing_type" value="charge_to_room" checked
+                                        class="mt-0.5 text-brand-500 focus:ring-brand-500">
                                     <div>
-                                        <span class="font-bold text-gray-800 dark:text-white block">Bebankan ke Kamar</span>
-                                        <span class="text-[11px] text-gray-500">Ditagihkan ke invoice saat tamu check-out</span>
+                                        <span class="font-bold text-gray-800 dark:text-white block">Bebankan ke
+                                            Kamar</span>
+                                        <span class="text-[11px] text-gray-500">Ditagihkan ke invoice saat tamu
+                                            check-out</span>
                                     </div>
                                 </label>
-                                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 cursor-pointer hover:border-brand-500 transition">
-                                    <input type="radio" name="billing_type" value="paid_direct" class="mt-0.5 text-brand-500 focus:ring-brand-500">
+                                <label
+                                    class="flex items-start gap-2.5 p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 cursor-pointer hover:border-brand-500 transition">
+                                    <input type="radio" name="billing_type" value="paid_direct"
+                                        class="mt-0.5 text-brand-500 focus:ring-brand-500">
                                     <div>
-                                        <span class="font-bold text-emerald-600 dark:text-emerald-400 block">Langsung Bayar Tunai (Lunas)</span>
-                                        <span class="text-[11px] text-gray-500">Tamu bayar cash di kasir, tidak ditagih lagi saat check-out</span>
+                                        <span class="font-bold text-emerald-600 dark:text-emerald-400 block">Langsung Bayar
+                                            Tunai (Lunas)</span>
+                                        <span class="text-[11px] text-gray-500">Tamu bayar cash di kasir, tidak ditagih
+                                            lagi saat check-out</span>
                                     </div>
                                 </label>
                             </div>
@@ -1746,8 +1914,7 @@
             class="fixed inset-0 z-99999 overflow-y-auto bg-gray-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
             <div id="modalVehicleRentalDialog"
                 class="w-full max-w-lg rounded-2xl bg-white shadow-theme-xl dark:bg-gray-900 border border-gray-200 dark:border-gray-800 overflow-hidden"
-                @click.self="showVehicleRentalModal = false"
-                x-data="{
+                @click.self="showVehicleRentalModal = false" x-data="{
                     vehicleId: '',
                     vehiclePrice: 0,
                     vehicleStock: 0,
@@ -1779,8 +1946,7 @@
                     get totalCost() {
                         return this.vehiclePrice * this.qty * this.rentalDays;
                     }
-                }"
-                x-init="calculateDays()"
+                }" x-init="calculateDays()"
                 @vehicle-selected.window="
                     vehicleId = $event.detail.id;
                     vehiclePrice = $event.detail.price;
@@ -1792,7 +1958,8 @@
                     <div class="flex items-center gap-3">
                         <div class="p-2.5 rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
                             <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h8m-8 4h8m-8 4h8M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8 7h8m-8 4h8m-8 4h8M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" />
                             </svg>
                         </div>
                         <div>
@@ -1800,7 +1967,8 @@
                                 Tambah Sewa Kendaraan
                             </h3>
                             <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                                Reservasi #{{ $reservation->reservation_number }} • {{ $reservation->primaryGuest->name }}
+                                Reservasi #{{ $reservation->reservation_number }} •
+                                {{ $reservation->primaryGuest->name }}
                             </p>
                         </div>
                     </div>
@@ -1810,22 +1978,22 @@
                     </button>
                 </div>
 
-                <form action="{{ route('reservations.vehicle-rentals.store', $reservation) }}" method="POST" id="formVehicleRental">
+                <form action="{{ route('reservations.vehicle-rentals.store', $reservation) }}" method="POST"
+                    id="formVehicleRental">
                     @csrf
                     <div class="px-6 py-5 space-y-4 text-xs">
                         <!-- 1. Pilihan Unit Kendaraan (Select2) -->
                         <div>
-                            <label for="vehicleRentalSelect" class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
+                            <label for="vehicleRentalSelect"
+                                class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
                                 Unit Kendaraan Homestay <span class="text-red-500">*</span>
                             </label>
                             <div class="w-full">
                                 <select id="vehicleRentalSelect" name="service_id" required class="w-full">
                                     <option value="">-- Pilih Unit Kendaraan --</option>
                                     @foreach ($vehicleServices as $vs)
-                                        <option value="{{ $vs->id }}"
-                                            data-name="{{ $vs->name }}"
-                                            data-price="{{ $vs->price }}"
-                                            data-stock="{{ $vs->stock }}"
+                                        <option value="{{ $vs->id }}" data-name="{{ $vs->name }}"
+                                            data-price="{{ $vs->price }}" data-stock="{{ $vs->stock }}"
                                             data-manage-stock="{{ $vs->manage_stock ? 1 : 0 }}"
                                             {{ $vs->manage_stock && $vs->stock <= 0 ? 'disabled' : '' }}>
                                             {{ $vs->name }} — Rp {{ number_format($vs->price, 0, ',', '.') }}/hari
@@ -1839,15 +2007,20 @@
                             <template x-if="vehicleId && manageStock">
                                 <div class="mt-2">
                                     <template x-if="isAvailable">
-                                        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/50 text-xs font-medium">
-                                            <x-svg.check-circle class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                                            <span>Unit tersedia siap disewa. Sisa stok fisik: <strong class="font-bold" x-text="vehicleStock"></strong> unit.</span>
+                                        <div
+                                            class="flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/50 text-xs font-medium">
+                                            <x-svg.check-circle
+                                                class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                                            <span>Unit tersedia siap disewa. Sisa stok fisik: <strong class="font-bold"
+                                                    x-text="vehicleStock"></strong> unit.</span>
                                         </div>
                                     </template>
                                     <template x-if="!isAvailable">
-                                        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-red-50 text-red-800 dark:bg-red-950/40 dark:text-red-300 border border-red-200/70 dark:border-red-800/50 text-xs font-medium">
+                                        <div
+                                            class="flex items-center gap-2 px-3 py-2 rounded-xl bg-red-50 text-red-800 dark:bg-red-950/40 dark:text-red-300 border border-red-200/70 dark:border-red-800/50 text-xs font-medium">
                                             <x-svg.alert class="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" />
-                                            <span>Stok fisik tidak mencukupi! Hanya tersisa <strong class="font-bold" x-text="vehicleStock"></strong> unit.</span>
+                                            <span>Stok fisik tidak mencukupi! Hanya tersisa <strong class="font-bold"
+                                                    x-text="vehicleStock"></strong> unit.</span>
                                         </div>
                                     </template>
                                 </div>
@@ -1859,8 +2032,8 @@
                             <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
                                 Jumlah Unit yang Disewa <span class="text-red-500">*</span>
                             </label>
-                            <input type="number" name="quantity" min="1" :max="manageStock ? Math.max(1, vehicleStock) : 50"
-                                x-model.number="qty" required
+                            <input type="number" name="quantity" min="1"
+                                :max="manageStock ? Math.max(1, vehicleStock) : 50" x-model.number="qty" required
                                 class="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-xs sm:text-sm text-gray-800 shadow-theme-xs outline-hidden transition focus:border-brand-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white" />
                         </div>
 
@@ -1870,26 +2043,36 @@
                                 Metode Penagihan Biaya Sewa <span class="text-red-500">*</span>
                             </label>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition select-none"
+                                <label
+                                    class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition select-none"
                                     :class="billingType === 'charge_to_room'
-                                        ? 'border-brand-500 bg-brand-50/60 dark:bg-brand-950/30 dark:border-brand-500 ring-2 ring-brand-500/15'
-                                        : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/60 hover:bg-gray-50 dark:hover:bg-gray-800'">
-                                    <input type="radio" name="billing_type" value="charge_to_room" x-model="billingType"
-                                        class="mt-0.5 text-brand-500 focus:ring-brand-500">
+                                        ?
+                                        'border-brand-500 bg-brand-50/60 dark:bg-brand-950/30 dark:border-brand-500 ring-2 ring-brand-500/15' :
+                                        'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/60 hover:bg-gray-50 dark:hover:bg-gray-800'">
+                                    <input type="radio" name="billing_type" value="charge_to_room"
+                                        x-model="billingType" class="mt-0.5 text-brand-500 focus:ring-brand-500">
                                     <div>
-                                        <span class="font-bold text-gray-900 dark:text-white text-xs block">Beban Kamar</span>
-                                        <span class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 block leading-tight">Ditagihkan ke invoice saat check-out</span>
+                                        <span class="font-bold text-gray-900 dark:text-white text-xs block">Beban
+                                            Kamar</span>
+                                        <span
+                                            class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 block leading-tight">Ditagihkan
+                                            ke invoice saat check-out</span>
                                     </div>
                                 </label>
-                                <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition select-none"
+                                <label
+                                    class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition select-none"
                                     :class="billingType === 'paid_direct'
-                                        ? 'border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/30 dark:border-emerald-500 ring-2 ring-emerald-500/15'
-                                        : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/60 hover:bg-gray-50 dark:hover:bg-gray-800'">
+                                        ?
+                                        'border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/30 dark:border-emerald-500 ring-2 ring-emerald-500/15' :
+                                        'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/60 hover:bg-gray-50 dark:hover:bg-gray-800'">
                                     <input type="radio" name="billing_type" value="paid_direct" x-model="billingType"
                                         class="mt-0.5 text-emerald-600 focus:ring-emerald-500">
                                     <div>
-                                        <span class="font-bold text-gray-900 dark:text-white text-xs block">Bayar Tunai</span>
-                                        <span class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 block leading-tight">Lunas langsung di kasir (tidak masuk bill)</span>
+                                        <span class="font-bold text-gray-900 dark:text-white text-xs block">Bayar
+                                            Tunai</span>
+                                        <span
+                                            class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 block leading-tight">Lunas
+                                            langsung di kasir (tidak masuk bill)</span>
                                     </div>
                                 </label>
                             </div>
@@ -1901,16 +2084,16 @@
                                 <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
                                     Mulai Sewa (Tanggal &amp; Jam) <span class="text-red-500">*</span>
                                 </label>
-                                <input type="datetime-local" name="rental_start_at" required
-                                    x-model="startDateTime" @change="calculateDays()"
+                                <input type="datetime-local" name="rental_start_at" required x-model="startDateTime"
+                                    @change="calculateDays()"
                                     class="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-xs text-gray-800 shadow-theme-xs outline-hidden transition focus:border-brand-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white" />
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
                                     Selesai Sewa (Tanggal &amp; Jam) <span class="text-red-500">*</span>
                                 </label>
-                                <input type="datetime-local" name="rental_end_at" required
-                                    x-model="endDateTime" @change="calculateDays()"
+                                <input type="datetime-local" name="rental_end_at" required x-model="endDateTime"
+                                    @change="calculateDays()"
                                     class="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-xs text-gray-800 shadow-theme-xs outline-hidden transition focus:border-brand-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white" />
                             </div>
                         </div>
@@ -1920,32 +2103,38 @@
                             <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
                                 Catatan / Detail Unit (Opsional)
                             </label>
-                            <input type="text" name="notes" placeholder="Contoh: Plat nomor DK 1234 XY, include 2 helm"
+                            <input type="text" name="notes"
+                                placeholder="Contoh: Plat nomor DK 1234 XY, include 2 helm"
                                 class="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-xs text-gray-800 shadow-theme-xs outline-hidden transition focus:border-brand-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white" />
                         </div>
 
                         <!-- 6. Ringkasan Biaya Realtime (Clean Summary Banner) -->
                         <div class="p-3.5 rounded-xl border space-y-2 transition-colors duration-150"
                             :class="billingType === 'charge_to_room'
-                                ? 'bg-brand-50/40 dark:bg-brand-950/20 border-brand-200/80 dark:border-brand-900/40'
-                                : 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200/80 dark:border-emerald-900/40'">
+                                ?
+                                'bg-brand-50/40 dark:bg-brand-950/20 border-brand-200/80 dark:border-brand-900/40' :
+                                'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200/80 dark:border-emerald-900/40'">
                             <div class="flex justify-between items-center text-xs text-gray-600 dark:text-gray-300">
                                 <span>Durasi &amp; Tarif Harian:</span>
                                 <span class="font-medium text-gray-800 dark:text-gray-200">
-                                    <span x-text="rentalDays"></span> Hari &times; Rp <span x-text="vehiclePrice.toLocaleString('id-ID')"></span>
+                                    <span x-text="rentalDays"></span> Hari &times; Rp <span
+                                        x-text="vehiclePrice.toLocaleString('id-ID')"></span>
                                 </span>
                             </div>
-                            <div class="pt-2 border-t border-dashed border-gray-200 dark:border-gray-700 flex justify-between items-center">
+                            <div
+                                class="pt-2 border-t border-dashed border-gray-200 dark:border-gray-700 flex justify-between items-center">
                                 <div class="text-xs font-bold text-gray-900 dark:text-white flex items-center gap-1.5">
                                     <span>Total Biaya Sewa:</span>
                                     <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md"
                                         :class="billingType === 'charge_to_room'
-                                            ? 'bg-brand-100 text-brand-800 dark:bg-brand-900/50 dark:text-brand-300'
-                                            : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300'"
+                                            ?
+                                            'bg-brand-100 text-brand-800 dark:bg-brand-900/50 dark:text-brand-300' :
+                                            'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300'"
                                         x-text="billingType === 'charge_to_room' ? 'Masuk Bill' : 'Lunas Kasir'"></span>
                                 </div>
                                 <span class="text-base font-extrabold"
-                                    :class="billingType === 'charge_to_room' ? 'text-brand-600 dark:text-brand-400' : 'text-emerald-600 dark:text-emerald-400'">
+                                    :class="billingType === 'charge_to_room' ? 'text-brand-600 dark:text-brand-400' :
+                                        'text-emerald-600 dark:text-emerald-400'">
                                     Rp <span x-text="totalCost.toLocaleString('id-ID')"></span>
                                 </span>
                             </div>
@@ -1953,14 +2142,16 @@
                     </div>
 
                     <!-- Footer Modal Standar TailAdmin -->
-                    <div class="px-6 py-4 bg-gray-50/80 dark:bg-gray-800/40 border-t border-gray-100 dark:border-gray-800 flex items-center justify-end gap-3">
+                    <div
+                        class="px-6 py-4 bg-gray-50/80 dark:bg-gray-800/40 border-t border-gray-100 dark:border-gray-800 flex items-center justify-end gap-3">
                         <button type="button" @click="showVehicleRentalModal = false"
                             class="px-4 py-2.5 text-xs font-medium text-gray-700 bg-white hover:bg-gray-50 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 border border-gray-300 dark:border-gray-700 rounded-xl transition">
                             Batal
                         </button>
                         <button type="submit" :disabled="manageStock && !isAvailable"
                             class="px-5 py-2.5 text-xs font-semibold text-white bg-brand-500 hover:bg-brand-600 rounded-xl shadow-theme-xs transition flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-                            :class="billingType === 'paid_direct' ? '!bg-emerald-600 hover:!bg-emerald-700' : 'bg-brand-500 hover:bg-brand-600'">
+                            :class="billingType === 'paid_direct' ? '!bg-emerald-600 hover:!bg-emerald-700' :
+                                'bg-brand-500 hover:bg-brand-600'">
                             <x-svg.check class="w-4 h-4" />
                             <span>Simpan Sewa Kendaraan</span>
                         </button>
@@ -2082,7 +2273,7 @@
                                     const $select = $(this);
                                     $select.html(
                                         '<option value="">Tidak ada kamar yang tersedia</option>'
-                                        ).trigger('change.select2');
+                                    ).trigger('change.select2');
                                 });
                                 $('#btnSubmitReschedule').prop('disabled', true);
                             }
@@ -2420,9 +2611,9 @@
                                     `);
                                 }
 
-                                const badge = manageStock
-                                    ? `<span class="text-emerald-600 font-medium text-[11px]">✓ Sisa: ${stock} unit</span>`
-                                    : `<span class="text-gray-400 text-[11px]">Bebas Stok</span>`;
+                                const badge = manageStock ?
+                                    `<span class="text-emerald-600 font-medium text-[11px]">✓ Sisa: ${stock} unit</span>` :
+                                    `<span class="text-gray-400 text-[11px]">Bebas Stok</span>`;
 
                                 return $(`
                                     <div class="py-1">
@@ -2440,9 +2631,12 @@
                                 if (!item.id) return item.text || '-- Pilih Unit Kendaraan --';
                                 const $opt = $(item.element);
                                 const price = parseInt($opt.data('price') || 0, 10);
-                                return ($opt.data('name') || item.text) + ' — Rp ' + price.toLocaleString('id-ID') + '/hari';
+                                return ($opt.data('name') || item.text) + ' — Rp ' + price
+                                    .toLocaleString('id-ID') + '/hari';
                             },
-                            escapeMarkup: function(m) { return m; }
+                            escapeMarkup: function(m) {
+                                return m;
+                            }
                         });
 
                         $select.off('change.vehicle').on('change.vehicle', function() {
