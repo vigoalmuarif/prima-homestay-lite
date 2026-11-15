@@ -26,22 +26,18 @@ class AppServiceProvider extends ServiceProvider
             URL::forceScheme('https');
         }
 
-        // Blade Component Aliases for main feature modules
-        Blade::anonymousComponentPath(resource_path('views/components/main/dashboard'), 'dashboard');
-        Blade::anonymousComponentPath(resource_path('views/components/main/dashboard/finance'), 'finance');
-        Blade::anonymousComponentPath(resource_path('views/components/main/dashboard/hr'), 'hr');
-        Blade::anonymousComponentPath(resource_path('views/components/main/dashboard/logistics'), 'logistics');
-        Blade::anonymousComponentPath(resource_path('views/components/main/dashboard/sales'), 'sales');
-        Blade::anonymousComponentPath(resource_path('views/components/main/dashboard/ai'), 'ai-dashboard');
-        Blade::anonymousComponentPath(resource_path('views/components/main/ai-assistant'), 'ai');
-        Blade::anonymousComponentPath(resource_path('views/components/main/e-commerce'), 'ecommerce');
-        Blade::anonymousComponentPath(resource_path('views/components/main/forms'), 'form');
-        Blade::anonymousComponentPath(resource_path('views/components/main/profile'), 'profile');
-        Blade::anonymousComponentPath(resource_path('views/components/main/tables'), 'tables');
-        Blade::anonymousComponentPath(resource_path('views/components/main/task'), 'task');
-        Blade::anonymousComponentPath(resource_path('views/components/main/pages/faq'), 'faq');
-        Blade::anonymousComponentPath(resource_path('views/components/main/pages/file-manager'), 'file-manager');
-        Blade::anonymousComponentPath(resource_path('views/components/main/pages/pricing-tables'), 'pricing');
-        Blade::anonymousComponentPath(resource_path('views/components/main/pages/integrations'), 'integration');
+        // Blade Component Aliases for main feature modules (only register if directory exists)
+        $componentPaths = [
+            'dashboard' => resource_path('views/components/main/dashboard'),
+            'form' => resource_path('views/components/main/forms'),
+            'profile' => resource_path('views/components/main/profile'),
+            'tables' => resource_path('views/components/main/tables'),
+        ];
+
+        foreach ($componentPaths as $prefix => $path) {
+            if (is_dir($path)) {
+                Blade::anonymousComponentPath($path, $prefix);
+            }
+        }
     }
 }
