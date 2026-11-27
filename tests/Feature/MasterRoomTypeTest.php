@@ -34,6 +34,8 @@ class MasterRoomTypeTest extends TestCase
         $response->assertOk();
         $response->assertSee('Tipe Kamar');
         $response->assertSee('Tambah Tipe Kamar');
+        $response->assertDontSee('step="1000"', false);
+        $response->assertSee('min="1" step="1"', false);
     }
 
     public function test_can_create_new_room_type(): void

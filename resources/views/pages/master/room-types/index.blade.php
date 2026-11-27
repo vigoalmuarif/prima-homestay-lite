@@ -207,7 +207,7 @@
                             <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
                                 Tarif Dasar / Malam (Rp) <span class="text-rose-500">*</span>
                             </label>
-                            <input type="number" name="base_price" value="{{ old('base_price') }}" min="1" step="1000" required placeholder="Cth: 350000"
+                            <input type="number" name="base_price" value="{{ old('base_price') }}" min="1" step="1" required placeholder="Cth: 350000"
                                 class="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-800 shadow-theme-xs outline-hidden transition focus:border-brand-500 focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
                         </div>
 
@@ -215,7 +215,7 @@
                             <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
                                 Jatah Makan (Rp/Org/Hari) <span class="text-rose-500">*</span>
                             </label>
-                            <input type="number" name="meal_allowance" value="{{ old('meal_allowance', 0) }}" min="0" step="1000" required placeholder="Cth: 20000"
+                            <input type="number" name="meal_allowance" value="{{ old('meal_allowance', 0) }}" min="0" step="1" required placeholder="Cth: 20000"
                                 class="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-800 shadow-theme-xs outline-hidden transition focus:border-brand-500 focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
                         </div>
                     </div>
@@ -307,7 +307,7 @@
                             <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
                                 Tarif Dasar / Malam (Rp) <span class="text-rose-500">*</span>
                             </label>
-                            <input type="number" name="base_price" x-model="editType.base_price" min="1" step="1000" required
+                            <input type="number" name="base_price" x-model="editType.base_price" min="1" step="1" required
                                 class="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-800 shadow-theme-xs outline-hidden transition focus:border-brand-500 focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
                         </div>
 
@@ -315,7 +315,7 @@
                             <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
                                 Jatah Makan (Rp/Org/Hari) <span class="text-rose-500">*</span>
                             </label>
-                            <input type="number" name="meal_allowance" x-model="editType.meal_allowance" min="0" step="1000" required
+                            <input type="number" name="meal_allowance" x-model="editType.meal_allowance" min="0" step="1" required
                                 class="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-800 shadow-theme-xs outline-hidden transition focus:border-brand-500 focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
                         </div>
                     </div>
